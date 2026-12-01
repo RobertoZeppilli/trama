@@ -3,7 +3,13 @@ import { userEvent, within } from "storybook/test";
 import { expect, it } from "vitest";
 import * as stories from "./field.stories";
 
-const { WithError, ControlledError } = composeStories(stories);
+const { WithError, ControlledError, InFieldSet } = composeStories(stories);
+
+it("FieldSet with a FieldLegend: a group named by the legend", async () => {
+  await InFieldSet.run();
+  const group = within(document.body).getByRole("group", { name: "Contact" });
+  expect(group.tagName).toBe("FIELDSET");
+});
 
 it("Field with a controlled invalid: the error shows only while the field is invalid", async () => {
   await ControlledError.run();
