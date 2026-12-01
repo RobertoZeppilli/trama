@@ -1,5 +1,11 @@
 # trama
 
+## 0.4.0
+
+### Minor Changes
+
+- c8665ce: Export `cn`, `classes` and the `Responsive` and `Breakpoint` types from the package root, so a component copied into a project can import its helpers from `@robzepdev/trama`.
+
 ## 0.3.0
 
 ### Minor Changes
