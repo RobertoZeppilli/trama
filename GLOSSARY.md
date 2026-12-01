@@ -77,9 +77,5 @@ Copiare il sorgente di un componente nel progetto del consumatore, che da quel m
 _Avoid_: eject, copia
 
 **Blocco**:
-Una composizione di componenti pronta per una sezione di pagina, come un form di login.
-_Avoid_: pattern, section
-
-**Template**:
-Una pagina intera fatta di blocchi.
-_Avoid_: layout, starter
+Una composizione di componenti pronta per una sezione di pagina o per una pagina intera, come un form di login o il guscio di un'app con sidebar e header. Il consumatore la copia nel progetto e la possiede.
+_Avoid_: pattern, section, template, guscio, starter
