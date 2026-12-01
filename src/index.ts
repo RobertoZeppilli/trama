@@ -32,6 +32,20 @@ export { CheckboxGroup } from "./components/checkbox-group";
 export type { CheckboxGroupProps } from "./components/checkbox-group";
 export { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "./components/native-select";
 export type { NativeSelectOptGroupProps, NativeSelectOptionProps, NativeSelectProps } from "./components/native-select";
+export { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "./components/meter";
+export type { MeterIndicatorProps, MeterLabelProps, MeterProps, MeterTrackProps, MeterValueProps } from "./components/meter";
+export { NumberField, NumberFieldDecrement, NumberFieldGroup, NumberFieldIncrement, NumberFieldInput } from "./components/number-field";
+export type {
+  NumberFieldDecrementProps,
+  NumberFieldGroupProps,
+  NumberFieldIncrementProps,
+  NumberFieldInputProps,
+  NumberFieldProps,
+} from "./components/number-field";
+export { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "./components/progress";
+export type { ProgressIndicatorProps, ProgressLabelProps, ProgressProps, ProgressTrackProps, ProgressValueProps } from "./components/progress";
+export { Slider } from "./components/slider";
+export type { SliderProps } from "./components/slider";
 export { RadioGroup, RadioGroupItem } from "./components/radio-group";
 export type { RadioGroupItemProps, RadioGroupProps } from "./components/radio-group";
 export { Switch } from "./components/switch";
