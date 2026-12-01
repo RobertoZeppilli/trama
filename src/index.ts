@@ -28,6 +28,16 @@ export type {
 } from "./components/card";
 export { Checkbox } from "./components/checkbox";
 export type { CheckboxProps } from "./components/checkbox";
+export { CheckboxGroup } from "./components/checkbox-group";
+export type { CheckboxGroupProps } from "./components/checkbox-group";
+export { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "./components/native-select";
+export type { NativeSelectOptGroupProps, NativeSelectOptionProps, NativeSelectProps } from "./components/native-select";
+export { RadioGroup, RadioGroupItem } from "./components/radio-group";
+export type { RadioGroupItemProps, RadioGroupProps } from "./components/radio-group";
+export { Switch } from "./components/switch";
+export type { SwitchProps } from "./components/switch";
+export { Textarea } from "./components/textarea";
+export type { TextareaProps } from "./components/textarea";
 export { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "./components/dialog";
 export type {
   DialogCloseProps,
