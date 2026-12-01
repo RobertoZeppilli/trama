@@ -53,3 +53,7 @@ export { ToastProvider, toast } from "./components/toast";
 export type { ToastProviderProps } from "./components/toast";
 export { Text } from "./components/text";
 export type { TextProps } from "./components/text";
+// Public so that swizzled components can import them from the package.
+export { cn } from "./lib/cn";
+export { classes } from "./lib/responsive";
+export type { Breakpoint, Responsive } from "./lib/responsive";
