@@ -27,7 +27,7 @@ jobs:
       - uses: changesets/action@v1
         with:
           version: pnpm run version-packages # also bumps the version in the README agents block
-          publish: pnpm exec changeset publish
+          publish: pnpm run release # wraps changeset publish and prints the "New tag:" lines the action parses
           createGithubReleases: true
         env:
           # PAT instead of GITHUB_TOKEN so the checks run on the "Version packages" PR
