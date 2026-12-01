@@ -10,7 +10,8 @@ it("SubTrigger: ArrowRight opens the SubContent with focus on its first item, Ar
   const screen = within(document.body);
   await userEvent.tab();
   await userEvent.keyboard("{Enter}");
-  await waitFor(() => expect(screen.getByRole("menuitem", { name: "Rename" })).toHaveFocus());
+  // The accessible name includes the shortcut hint.
+  await waitFor(() => expect(screen.getByRole("menuitem", { name: /^Rename/ })).toHaveFocus());
   await userEvent.keyboard("{ArrowDown}");
   const subTrigger = screen.getByRole("menuitem", { name: "Share" });
   await waitFor(() => expect(subTrigger).toHaveFocus());
@@ -28,7 +29,6 @@ it("CheckboxItem: Enter flips aria-checked to true", async () => {
   await userEvent.keyboard("{Enter}");
   const item = await waitFor(() => screen.getByRole("menuitemcheckbox", { name: "Show grid" }));
   expect(item).toHaveAttribute("aria-checked", "false");
-  await userEvent.keyboard("{ArrowDown}");
   await waitFor(() => expect(item).toHaveFocus());
   await userEvent.keyboard("{Enter}");
   await waitFor(() => expect(item).toHaveAttribute("aria-checked", "true"));
