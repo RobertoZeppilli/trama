@@ -14,6 +14,17 @@ One page per component (props, `variant`/`size` values, examples): [docs/index.m
 - `className` is merged with the internal classes and wins on conflicts. Do not restyle a component with a global stylesheet.
 - Use only the documented `variant` and `size` values. Do not invent new ones.
 
+## Layout recipes
+
+`Stack`, `Grid`, `Switcher` and `Split` are components. For the rest, compose them with Tailwind utilities on the design tokens:
+
+- Cluster (items that wrap on several lines): `<Stack direction="row" wrap="wrap" gap="2">`.
+- Center (column of limited width, centered): `<div className="mx-auto w-full max-w-3xl px-4">`.
+- Cover (fills the height, one child centered): `<div className="flex min-h-svh flex-col"><div className="my-auto">…</div></div>`.
+- Reel (horizontal scroll): `<div className="flex gap-4 overflow-x-auto" tabIndex={0}>`, with `shrink-0` on the children. `tabIndex={0}` lets keyboard users scroll it.
+- Frame (fixed aspect ratio): `<div className="aspect-video overflow-hidden"><img className="size-full object-cover" /></div>`.
+- There is no `Box`: use a `div` with `className` on the tokens (`p-4`, `border-ui border-border`, `bg-muted`).
+
 ## Self-check
 
 Before you finish: `grep -rE "\basChild\b|\bdark:[a-z[!-]" src` finds nothing in the code that uses trama (it matches `dark:` classes and the `asChild` prop, not a `dark` key in an object), and every `variant`/`size` you wrote appears on the component's page.
