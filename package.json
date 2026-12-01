@@ -31,14 +31,11 @@
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc",
     "build": "tsdown && node scripts/agent-docs.ts",
-    "build:docs": "node scripts/agent-docs.ts",
     "build:storybook": "storybook build",
     "prepack": "pnpm build",
     "changeset": "changeset",
     "release": "node scripts/release.ts",
     "version-packages": "changeset version && node scripts/agents-block.ts",
-    "lint:workflows": "actionlint",
-    "pack:check": "pnpm pack --dry-run",
     "build:example": "pnpm build && pnpm --filter trama-example-next build"
   },
   "peerDependencies": {
@@ -68,7 +65,7 @@
     "storybook": "^10.6.8",
     "tailwindcss": "^4.3.5",
     "tsdown": "^0.23.7",
-    "typescript": "^7.0.2",
+    "typescript": "~7.0",
     "vitest": "^5.1.1"
   }
 }
