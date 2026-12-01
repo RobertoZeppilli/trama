@@ -3,9 +3,11 @@
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 import { cn } from "../lib/cn";
 
+/** Creates a toast manager. Pass it to a `ToastProvider` as `toastManager` and call its `add` and `close` to target that provider only. */
+export const createToastManager = ToastPrimitive.createToastManager;
+
 // Module-level so `toast()` works from anywhere, including outside React.
-// shortcut: one manager per module instance, so two providers on a page share their toasts; upgrade if that matters.
-const manager = ToastPrimitive.createToastManager();
+const manager = createToastManager();
 
 /** Shows a toast from anywhere in the app. Needs a `ToastProvider` mounted. Returns the toast id. */
 export function toast(options: Parameters<typeof manager.add>[0]) {
@@ -42,15 +44,18 @@ function ToastList() {
   ));
 }
 
-export interface ToastProviderProps extends Omit<ToastPrimitive.Provider.Props, "toastManager"> {
+export interface ToastProviderProps extends ToastPrimitive.Provider.Props {
   /** Classes for the toast region, merged after the defaults: use it to move or resize the region. */
   className?: string | undefined;
 }
 
-/** Mounts the toast region once, near the root of the app. Toasts are shown with `toast()`. */
-export function ToastProvider({ children, className, ...props }: ToastProviderProps) {
+/**
+ * Mounts the toast region once, near the root of the app. Toasts are shown with `toast()`.
+ * Pass `toastManager` (from `createToastManager()`) only when several providers share a page and each must show its own toasts: add to that manager instead of calling `toast()`.
+ */
+export function ToastProvider({ children, className, toastManager = manager, ...props }: ToastProviderProps) {
   return (
-    <ToastPrimitive.Provider toastManager={manager} {...props}>
+    <ToastPrimitive.Provider toastManager={toastManager} {...props}>
       {children}
       <ToastPrimitive.Portal>
         <ToastPrimitive.Viewport

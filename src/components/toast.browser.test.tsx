@@ -1,11 +1,10 @@
 import { composeStories } from "@storybook/react-vite";
 import { userEvent, waitFor, within } from "storybook/test";
 import { expect, it } from "vitest";
-import { createRoot } from "react-dom/client";
 import * as stories from "./toast.stories";
-import { ToastProvider, createToastManager, toast } from "./toast";
+import { toast } from "./toast";
 
-const { Default } = composeStories(stories);
+const { Default, TwoProviders } = composeStories(stories);
 
 it("two toasts shown together are both visible and do not overlap", async () => {
   await Default.run();
@@ -23,43 +22,25 @@ it("two toasts shown together are both visible and do not overlap", async () => 
 });
 
 it("with two providers, a toast added to the second manager shows only in the second", async () => {
-  const first = createToastManager();
-  const second = createToastManager();
-  const host = document.createElement("div");
-  document.body.append(host);
-  const root = createRoot(host);
-  root.render(
-    <>
-      <ToastProvider toastManager={first} />
-      <ToastProvider toastManager={second} />
-    </>,
-  );
+  await TwoProviders.run();
   const body = within(document.body);
   const regions = await waitFor(() => {
     const found = body.getAllByRole("region", { name: /notifications/i });
     expect(found).toHaveLength(2);
     return found;
   });
-  second.add({ title: "Only second", timeout: 0 });
+  await userEvent.click(body.getByRole("button", { name: "Toast right" }));
 
-  await waitFor(() => expect(within(regions[1]!).getByText("Only second")).toBeVisible());
-  expect(within(regions[0]!).queryByText("Only second")).toBeNull();
-  root.unmount();
-  host.remove();
+  await waitFor(() => expect(within(regions[1]!).getByText("Right toast")).toBeVisible());
+  expect(within(regions[0]!).queryByText("Right toast")).toBeNull();
 });
 
 it("a provider without toastManager shows toasts added with toast()", async () => {
-  const host = document.createElement("div");
-  document.body.append(host);
-  const root = createRoot(host);
-  root.render(<ToastProvider />);
+  await Default.run();
   const body = within(document.body);
-  await waitFor(() => body.getByRole("region", { name: /notifications/i }));
   toast({ title: "Default manager", timeout: 0 });
 
   await waitFor(() => expect(body.getByText("Default manager")).toBeVisible());
-  root.unmount();
-  host.remove();
 });
 
 it("a shown toast appears in a live region with its text, and closing it from the keyboard removes it", async () => {
