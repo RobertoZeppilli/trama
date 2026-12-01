@@ -67,7 +67,7 @@ importers:
         specifier: ^0.23.7
         version: 0.23.7(oxc-resolver@11.21.2)(typescript@7.0.2)
       typescript:
-        specifier: ^7.0.2
+        specifier: ~7.0
         version: 7.0.2
       vitest:
         specifier: ^5.1.1
