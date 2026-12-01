@@ -34,6 +34,8 @@ export type {
   FieldSeparatorProps,
   FieldSetProps,
 } from "./components/field";
+export { Grid } from "./components/grid";
+export type { GridProps } from "./components/grid";
 export { Input } from "./components/input";
 export type { InputProps } from "./components/input";
 export {
@@ -92,8 +94,12 @@ export type {
   SelectTriggerProps,
   SelectValueProps,
 } from "./components/select";
+export { Split } from "./components/split";
+export type { SplitProps } from "./components/split";
 export { Stack } from "./components/stack";
 export type { StackProps } from "./components/stack";
+export { Switcher } from "./components/switcher";
+export type { SwitcherProps } from "./components/switcher";
 export { ToastProvider, createToastManager, toast } from "./components/toast";
 export type { ToastProviderProps } from "./components/toast";
 export { Text } from "./components/text";
