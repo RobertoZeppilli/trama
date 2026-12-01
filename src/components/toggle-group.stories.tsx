@@ -38,6 +38,10 @@ export const Sizes: Story = {
 
 export const Spacing: Story = { args: { variant: "outline", spacing: 2 } };
 
+export const FunctionStyle: Story = {
+  args: { variant: "outline", spacing: 2, style: () => ({ minHeight: "10rem" }) },
+};
+
 export const Vertical: Story = { args: { variant: "outline", orientation: "vertical" } };
 
 export const Disabled: Story = { args: { disabled: true } };
