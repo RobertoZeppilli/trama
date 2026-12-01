@@ -22,11 +22,11 @@ export function Slider({ className, value, defaultValue, "aria-label": ariaLabel
       value={value}
       defaultValue={defaultValue}
       {...props}
-      className={(state) => cn("w-full data-disabled:cursor-not-allowed data-disabled:opacity-50", typeof className === "function" ? className(state) : className)}
+      className={(state) => cn("w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-disabled:cursor-not-allowed data-disabled:opacity-50", typeof className === "function" ? className(state) : className)}
     >
-      <SliderPrimitive.Control data-slot="slider-control" className="flex h-5 w-full touch-none items-center select-none">
-        <SliderPrimitive.Track data-slot="slider-track" className="h-1.5 w-full rounded-full bg-muted">
-          <SliderPrimitive.Indicator data-slot="slider-range" className="rounded-full bg-primary" />
+      <SliderPrimitive.Control data-slot="slider-control" className="flex touch-none items-center select-none data-[orientation=horizontal]:h-5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-5 data-[orientation=vertical]:flex-col">
+        <SliderPrimitive.Track data-slot="slider-track" className="rounded-full bg-muted data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5">
+          <SliderPrimitive.Indicator data-slot="slider-range" className="rounded-full bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full" />
           {Array.from({ length: thumbs }, (_, index) => (
             <SliderPrimitive.Thumb
               key={index}

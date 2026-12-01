@@ -17,4 +17,9 @@ export const Step: Story = { args: { step: 5 } };
 
 export const Range: Story = { args: { "aria-label": "Price", defaultValue: [20, 80] } };
 
+export const Vertical: Story = {
+  args: { orientation: "vertical" },
+  decorators: [(Story) => <div className="h-48"><Story /></div>],
+};
+
 export const Disabled: Story = { args: { disabled: true } };
