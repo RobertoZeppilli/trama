@@ -11,7 +11,7 @@ import {
   AlertDialogTrigger,
 } from "./alert-dialog";
 
-function Example({ size, ...props }: Omit<React.ComponentProps<typeof AlertDialog>, "children"> & { size?: "default" | "sm" }) {
+function Example({ size = "default", ...props }: Omit<React.ComponentProps<typeof AlertDialog>, "children"> & { size?: "default" | "sm" }) {
   return (
     <AlertDialog {...props}>
       <AlertDialogTrigger>Delete account</AlertDialogTrigger>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "./sheet";
 
-function Example({ side, ...props }: Omit<React.ComponentProps<typeof Sheet>, "children"> & { side?: "top" | "right" | "bottom" | "left" }) {
+function Example({ side = "right", ...props }: Omit<React.ComponentProps<typeof Sheet>, "children"> & { side?: "top" | "right" | "bottom" | "left" }) {
   return (
     <Sheet {...props}>
       <SheetTrigger>Open sheet</SheetTrigger>
@@ -49,7 +49,7 @@ function side(s: "top" | "right" | "bottom" | "left"): Story {
   };
 }
 
-export const Top = side("top");
-export const Right = side("right");
-export const Bottom = side("bottom");
-export const Left = side("left");
+export const Top: Story = side("top");
+export const Right: Story = side("right");
+export const Bottom: Story = side("bottom");
+export const Left: Story = side("left");
