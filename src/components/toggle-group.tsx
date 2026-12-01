@@ -33,7 +33,7 @@ export interface ToggleGroupProps extends ToggleGroupPrimitive.Props {
  * Group of toggles that moves focus with the arrow keys. Base UI's ToggleGroup with the shadcn/ui name, `variant`, `size` and `spacing`.
  * Differs from shadcn/ui: there is no `type="single" | "multiple"`; Base UI's `multiple` prop and array `value` are used, so `value` is always an array.
  */
-export function ToggleGroup({ className, variant = "default", size = "default", spacing = 0, orientation, ...props }: ToggleGroupProps) {
+export function ToggleGroup({ className, variant = "default", size = "default", spacing = 0, orientation, style, ...props }: ToggleGroupProps) {
   const vertical = orientation === "vertical";
   return (
     <Context.Provider value={{ variant, size, joined: spacing === 0, vertical }}>
@@ -41,7 +41,7 @@ export function ToggleGroup({ className, variant = "default", size = "default", 
         data-slot="toggle-group"
         orientation={orientation}
         {...props}
-        style={{ gap: `calc(var(--spacing) * ${spacing})`, ...props.style }}
+        style={(state) => ({ gap: `calc(var(--spacing) * ${spacing})`, ...(typeof style === "function" ? style(state) : style) })}
         className={(state) =>
           cn("flex items-center", vertical && "flex-col items-stretch", typeof className === "function" ? className(state) : className)
         }
