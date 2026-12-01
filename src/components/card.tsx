@@ -20,12 +20,12 @@ export function Card({ className, render, ...props }: CardProps) {
 
 export interface CardHeaderProps extends useRender.ComponentProps<"div"> {}
 
-/** Top of the card: holds `CardTitle` and `CardDescription`. */
+/** Top of the card: holds `CardTitle`, `CardDescription` and optionally a `CardAction`. */
 export function CardHeader({ className, render, ...props }: CardHeaderProps) {
   return useRender({
     render,
     defaultTagName: "div",
-    props: { "data-slot": "card-header", ...props, className: cn("flex flex-col gap-1 px-5", className) },
+    props: { "data-slot": "card-header", ...props, className: cn("grid auto-rows-min items-start gap-1 px-5 has-data-[slot=card-action]:grid-cols-[1fr_auto]", className) },
   });
 }
 
@@ -48,6 +48,17 @@ export function CardDescription({ className, render, ...props }: CardDescription
     render,
     defaultTagName: "p",
     props: { "data-slot": "card-description", ...props, className: cn("text-sm text-muted-foreground", className) },
+  });
+}
+
+export interface CardActionProps extends useRender.ComponentProps<"div"> {}
+
+/** Action in the top right corner of the `CardHeader`, e.g. a button or a menu. Place it inside `CardHeader`. */
+export function CardAction({ className, render, ...props }: CardActionProps) {
+  return useRender({
+    render,
+    defaultTagName: "div",
+    props: { "data-slot": "card-action", ...props, className: cn("col-start-2 row-span-2 row-start-1 self-start justify-self-end", className) },
   });
 }
 

@@ -1,6 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "./select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectScrollDownButton,
+  SelectScrollUpButton,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "./select";
 
 function Fruits({ triggerLabel = "Fruit", ...props }: { triggerLabel?: string } & Omit<React.ComponentProps<typeof Select>, "children">) {
   return (
@@ -75,6 +86,28 @@ export const InThemedSubtree: Story = {
       </div>
     </div>
   ),
+};
+
+export const WithScrollButtons: Story = {
+  render: () => (
+    <div className="p-4">
+      <Select defaultOpen>
+        <SelectTrigger aria-label="Number" className="w-48">
+          <SelectValue placeholder="Pick a number" />
+        </SelectTrigger>
+        <SelectContent className="max-h-40">
+          <SelectScrollUpButton />
+          {Array.from({ length: 20 }, (_, i) => (
+            <SelectItem key={i} value={String(i + 1)}>
+              {i + 1}
+            </SelectItem>
+          ))}
+          <SelectScrollDownButton />
+        </SelectContent>
+      </Select>
+    </div>
+  ),
+  parameters: { layout: "fullscreen" },
 };
 
 export const Keyboard: Story = {

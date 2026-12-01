@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "./button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card";
 
 const meta = {
   title: "Card",
@@ -23,6 +23,25 @@ export const Default: Story = {
           <Button>Upgrade</Button>
           <Button variant="outline">Cancel</Button>
         </CardFooter>
+      </Card>
+    </div>
+  ),
+};
+
+export const WithAction: Story = {
+  render: () => (
+    <div className="p-4">
+      <Card className="max-w-sm">
+        <CardHeader>
+          <CardTitle>Team plan</CardTitle>
+          <CardDescription>Up to ten members, billed monthly.</CardDescription>
+          <CardAction>
+            <Button variant="outline" size="sm">
+              Manage
+            </Button>
+          </CardAction>
+        </CardHeader>
+        <CardContent>Includes shared workspaces and priority support.</CardContent>
       </Card>
     </div>
   ),

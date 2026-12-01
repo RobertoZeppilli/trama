@@ -157,6 +157,35 @@ export function SelectLabel({ className, ...props }: SelectLabelProps) {
   return <SelectPrimitive.GroupLabel data-slot="select-label" {...props} className={merge("px-2 py-1.5 text-xs text-muted-foreground", className)} />;
 }
 
+const scrollButtonClasses =
+  "sticky z-10 flex h-6 cursor-default items-center justify-center bg-popover text-muted-foreground data-[side=none]:hidden";
+
+export interface SelectScrollUpButtonProps extends SelectPrimitive.ScrollUpArrow.Props {}
+
+/** Appears at the top of a scrolling `SelectContent`. Hovering it scrolls up. Put it first in `SelectContent`; it sticks to the top edge. Named after shadcn; Base UI calls it ScrollUpArrow. */
+export function SelectScrollUpButton({ className, ...props }: SelectScrollUpButtonProps) {
+  return (
+    <SelectPrimitive.ScrollUpArrow data-slot="select-scroll-up-button" {...props} className={merge(cn(scrollButtonClasses, "top-0"), className)}>
+      <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M4 10l4-4 4 4" />
+      </svg>
+    </SelectPrimitive.ScrollUpArrow>
+  );
+}
+
+export interface SelectScrollDownButtonProps extends SelectPrimitive.ScrollDownArrow.Props {}
+
+/** Appears at the bottom of a scrolling `SelectContent`. Hovering it scrolls down. Put it last in `SelectContent`; it sticks to the bottom edge. Named after shadcn; Base UI calls it ScrollDownArrow. */
+export function SelectScrollDownButton({ className, ...props }: SelectScrollDownButtonProps) {
+  return (
+    <SelectPrimitive.ScrollDownArrow data-slot="select-scroll-down-button" {...props} className={merge(cn(scrollButtonClasses, "bottom-0"), className)}>
+      <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M4 6l4 4 4-4" />
+      </svg>
+    </SelectPrimitive.ScrollDownArrow>
+  );
+}
+
 export interface SelectSeparatorProps extends SelectPrimitive.Separator.Props {}
 
 /** Line between items or groups. */

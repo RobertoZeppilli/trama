@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, userEvent } from "storybook/test";
-import { Field, FieldDescription, FieldError, FieldLabel } from "./field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet } from "./field";
 import { Input } from "./input";
 
 const meta = {
@@ -53,6 +53,25 @@ export const Disabled: Story = {
       <FieldLabel>Email</FieldLabel>
       <Input type="email" />
     </Field>
+  ),
+};
+
+export const InFieldSet: Story = {
+  render: () => (
+    <FieldSet className="w-72 p-4">
+      <FieldLegend>Contact</FieldLegend>
+      <FieldGroup>
+        <Field>
+          <FieldLabel>Email</FieldLabel>
+          <Input type="email" />
+        </Field>
+        <FieldSeparator>or</FieldSeparator>
+        <Field>
+          <FieldLabel>Phone</FieldLabel>
+          <Input type="tel" />
+        </Field>
+      </FieldGroup>
+    </FieldSet>
   ),
 };
 
