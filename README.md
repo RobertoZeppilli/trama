@@ -1,4 +1,4 @@
-# ui-library
+# trama
 
 ## Using trama with an AI agent
 
@@ -40,5 +40,5 @@ There is no `NPM_TOKEN`.
 ### npm configuration
 
 - Publish the first version by hand (`pnpm publish --access public`): a trusted publisher can only be configured on a package that already exists.
-- On npmjs.com, package `@robzepdev/trama` → Settings → Trusted Publisher → GitHub Actions: organization/user `RobertoZeppilli`, repository `ui-library`, workflow `release.yml`.
-- `package.json` must keep `repository` pointing at `https://github.com/RobertoZeppilli/ui-library`, or npm rejects the publish with provenance.
+- On npmjs.com, package `@robzepdev/trama` → Settings → Trusted Publisher → GitHub Actions: organization/user `RobertoZeppilli`, repository `trama`, workflow `release.yml`.
+- `package.json` must keep `repository` pointing at `https://github.com/RobertoZeppilli/trama`, or npm rejects the publish with provenance.

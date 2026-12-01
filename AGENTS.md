@@ -1,10 +1,10 @@
-# ui-library
+# trama
 
 ## Agent skills
 
 ### Issue tracker
 
-Issues live in GitHub Issues (`RobertoZeppilli/ui-library`), via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues (`RobertoZeppilli/trama`), via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
