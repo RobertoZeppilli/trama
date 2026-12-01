@@ -1,5 +1,11 @@
 # trama
 
+## 0.4.1
+
+### Patch Changes
+
+- a8411d1: The repository moved to `github.com/RobertoZeppilli/trama`; `repository` in `package.json` points there.
+
 ## 0.4.0
 
 ### Minor Changes
