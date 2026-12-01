@@ -1,3 +1,5 @@
+"use client";
+
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "../lib/cn";
 
@@ -7,7 +9,7 @@ const variants = {
   destructive: "bg-destructive text-destructive-foreground",
   outline: "border-ui border-border text-foreground",
   ghost: "text-foreground",
-  link: "text-primary underline-offset-4",
+  link: "text-primary underline-offset-4 hover:underline",
 } as const;
 
 export interface BadgeProps extends useRender.ComponentProps<"span"> {
