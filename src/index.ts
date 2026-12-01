@@ -149,6 +149,19 @@ export type {
   SelectTriggerProps,
   SelectValueProps,
 } from "./components/select";
+export { HoverCard, HoverCardContent, HoverCardTrigger } from "./components/hover-card";
+export type { HoverCardContentProps, HoverCardProps, HoverCardTriggerProps } from "./components/hover-card";
+export { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "./components/popover";
+export type {
+  PopoverContentProps,
+  PopoverDescriptionProps,
+  PopoverHeaderProps,
+  PopoverProps,
+  PopoverTitleProps,
+  PopoverTriggerProps,
+} from "./components/popover";
+export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./components/tooltip";
+export type { TooltipContentProps, TooltipProps, TooltipProviderProps, TooltipTriggerProps } from "./components/tooltip";
 export { Split } from "./components/split";
 export type { SplitProps } from "./components/split";
 export { Stack } from "./components/stack";

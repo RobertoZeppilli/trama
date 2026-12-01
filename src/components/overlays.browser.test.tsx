@@ -18,7 +18,7 @@ it("popover: click on the trigger shows the content, Escape closes it and focus 
     expect(el).toBeVisible();
     return el!;
   });
-  expect(content).toHaveTextContent("Dimensions");
+  expect(content.textContent).toContain("Dimensions");
   await userEvent.keyboard("{Escape}");
   await waitFor(() => expect(document.body.querySelector("[data-slot=popover-content]")).toBeNull());
   await waitFor(() => expect(trigger).toHaveFocus());
@@ -32,5 +32,5 @@ it("tooltip: focus on the trigger shows a tooltip", async () => {
     expect(el).toBeVisible();
     return el;
   });
-  expect(tip).toHaveTextContent("Add to library");
+  expect(tip.textContent).toBe("Add to library");
 });
