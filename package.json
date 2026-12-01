@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/RobertoZeppilli/ui-library.git"
+    "url": "git+https://github.com/RobertoZeppilli/trama.git"
   },
   "files": [
     "CHANGELOG.md",
