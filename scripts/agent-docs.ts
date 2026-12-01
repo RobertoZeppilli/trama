@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+// shortcut: typescript/unstable/sync has no stability guarantee, hence typescript is pinned to ~7.0; recheck the API on every minor bump.
 import { API, SymbolFlags } from "typescript/unstable/sync";
 
 // Value exports of src/index.ts, one per component: `export { Button } from "./components/button"`.

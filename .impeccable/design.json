@@ -27,7 +27,7 @@
       "refersTo": "button-primary",
       "description": "Azione principale; ombra e raggio dal tema.",
       "html": "<button class=\"ds-btn\">Save changes</button>",
-      "css": ".ds-btn { font: 600 15px/1.5 var(--ui-font-sans, 'Space Grotesk', system-ui, sans-serif); cursor: pointer; background: var(--ui-primary, oklch(0.15 0 0)); color: var(--ui-primary-foreground, oklch(0.97 0.05 100)); border: var(--ui-border-width, 2px) solid transparent; border-radius: calc(var(--ui-radius, 0rem) * .75); padding: .5rem 1rem; box-shadow: var(--ui-shadow-sm, 3px 3px 0 oklch(0.15 0 0)); transition: transform var(--ui-duration, 0ms) var(--ui-ease, steps(1)); } .ds-btn:hover { transform: translateY(-1px); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--ui-ring, oklch(0.55 0.22 28)); outline-offset: 2px; }"
+      "css": ".ds-btn { font: 600 15px/1.5 var(--ui-font-sans, 'Space Grotesk', system-ui, sans-serif); cursor: pointer; background: var(--ui-primary, oklch(0.15 0 0)); color: var(--ui-primary-foreground, oklch(0.97 0.05 100)); border: var(--ui-border-width, 2px) solid transparent; border-radius: calc(var(--ui-radius, 0rem) * .75); padding: .5rem 1rem; box-shadow: var(--ui-shadow-sm, 3px 3px 0 oklch(0.15 0 0)); transition: transform var(--ui-duration, 0ms) var(--ui-ease, steps(1)); } .ds-btn:hover { transform: translateY(-1px); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--ui-ring, oklch(0.5 0.2 260)); outline-offset: 2px; }"
     },
     {
       "name": "Button outline",
@@ -35,7 +35,7 @@
       "refersTo": "button-outline",
       "description": "Azione secondaria senza fondo né ombra.",
       "html": "<button class=\"ds-btn-outline\">Cancel</button>",
-      "css": ".ds-btn-outline { font: 600 15px/1.5 var(--ui-font-sans, 'Space Grotesk', system-ui, sans-serif); cursor: pointer; background: transparent; color: var(--ui-foreground, oklch(0.15 0 0)); border: var(--ui-border-width, 2px) solid var(--ui-border, oklch(0.15 0 0)); border-radius: calc(var(--ui-radius, 0rem) * .75); padding: .5rem 1rem; } .ds-btn-outline:focus-visible { outline: 2px solid var(--ui-ring, oklch(0.55 0.22 28)); outline-offset: 2px; }"
+      "css": ".ds-btn-outline { font: 600 15px/1.5 var(--ui-font-sans, 'Space Grotesk', system-ui, sans-serif); cursor: pointer; background: transparent; color: var(--ui-foreground, oklch(0.15 0 0)); border: var(--ui-border-width, 2px) solid var(--ui-border, oklch(0.15 0 0)); border-radius: calc(var(--ui-radius, 0rem) * .75); padding: .5rem 1rem; } .ds-btn-outline:focus-visible { outline: 2px solid var(--ui-ring, oklch(0.5 0.2 260)); outline-offset: 2px; }"
     },
     {
       "name": "Input",
@@ -43,7 +43,7 @@
       "refersTo": "input",
       "description": "Campo di testo; bordo in --ui-input.",
       "html": "<input class=\"ds-input\" value=\"Logbook\" aria-label=\"Name\">",
-      "css": ".ds-input { font: 400 15px/1.5 var(--ui-font-sans, 'Space Grotesk', system-ui, sans-serif); color: var(--ui-foreground, oklch(0.15 0 0)); background: var(--ui-background, oklch(0.97 0.05 100)); border: var(--ui-border-width, 2px) solid var(--ui-input, oklch(0.15 0 0)); border-radius: calc(var(--ui-radius, 0rem) * .75); padding: .5rem .75rem; } .ds-input:focus-visible { outline: 2px solid var(--ui-ring, oklch(0.55 0.22 28)); outline-offset: 2px; }"
+      "css": ".ds-input { font: 400 15px/1.5 var(--ui-font-sans, 'Space Grotesk', system-ui, sans-serif); color: var(--ui-foreground, oklch(0.15 0 0)); background: var(--ui-background, oklch(0.97 0.05 100)); border: var(--ui-border-width, 2px) solid var(--ui-input, oklch(0.15 0 0)); border-radius: calc(var(--ui-radius, 0rem) * .75); padding: .5rem .75rem; } .ds-input:focus-visible { outline: 2px solid var(--ui-ring, oklch(0.5 0.2 260)); outline-offset: 2px; }"
     },
     {
       "name": "Card",

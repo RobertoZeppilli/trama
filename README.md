@@ -25,7 +25,7 @@ Docs for each component, with props, values and examples:
 
 <!-- trama:agents:end -->
 
-The version in the markers and in the heading is bumped by hand when `package.json` changes version; `pnpm test` fails when they differ.
+`version-packages` updates the version in the markers and in the heading; `pnpm test` fails when they differ from `package.json`.
 
 ## For maintainers
 

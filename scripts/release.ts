@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 // changesets/action detects published packages by parsing "New tag: <name>@<version>" lines
 // from the publish output. @changesets/cli v3 no longer prints them, so we print them here.
-// shortcut: assumes a publish run tags HEAD, true for the Version packages merge commit.
+// shortcut: tags are read from HEAD, so it only works on the Version packages merge commit; upgrade if publish ever runs on another commit.
 const shell = process.platform === "win32";
 
 // A merge right after a release finds the version missing from the lagging registry and

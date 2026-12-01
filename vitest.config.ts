@@ -14,6 +14,7 @@ export default defineConfig({
           name: "browser",
           include: ["src/**/*.browser.test.tsx"],
           browser: { enabled: true, headless: true, provider: playwright(), instances: [{ browser: "chromium" }] },
+          // The preview imports the stylesheets and themes the browser tests read computed styles from.
           setupFiles: [".storybook/vitest.setup.ts"],
         },
       },
