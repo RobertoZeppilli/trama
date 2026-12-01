@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
 import { Button } from "./button";
-import { ToastProvider, toast } from "./toast";
+import { ToastProvider, createToastManager, toast } from "./toast";
 
 const meta = {
   title: "Toast",
@@ -21,6 +21,23 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+const leftManager = createToastManager();
+const rightManager = createToastManager();
+
+// Two providers on one page, each with its own manager: a toast goes only to the provider whose manager it is added to.
+export const TwoProviders: Story = {
+  render: () => (
+    <>
+      <ToastProvider toastManager={leftManager} />
+      <ToastProvider toastManager={rightManager} />
+      <div className="flex gap-2 p-4">
+        <Button onClick={() => leftManager.add({ title: "Left toast", timeout: 0 })}>Toast left</Button>
+        <Button onClick={() => rightManager.add({ title: "Right toast", timeout: 0 })}>Toast right</Button>
+      </div>
+    </>
+  ),
+};
 
 // A toast that stays up, so the screenshots and the axe run see it. Shown in `play`: the provider subscribes after mount.
 export const Visible: Story = {

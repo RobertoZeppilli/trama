@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import * as stories from "./toast.stories";
 import { toast } from "./toast";
 
-const { Default } = composeStories(stories);
+const { Default, TwoProviders } = composeStories(stories);
 
 it("two toasts shown together are both visible and do not overlap", async () => {
   await Default.run();
@@ -19,6 +19,28 @@ it("two toasts shown together are both visible and do not overlap", async () => 
   const a = first.getBoundingClientRect();
   const b = second.getBoundingClientRect();
   expect(a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5).toBe(true);
+});
+
+it("with two providers, a toast added to the second manager shows only in the second", async () => {
+  await TwoProviders.run();
+  const body = within(document.body);
+  const regions = await waitFor(() => {
+    const found = body.getAllByRole("region", { name: /notifications/i });
+    expect(found).toHaveLength(2);
+    return found;
+  });
+  await userEvent.click(body.getByRole("button", { name: "Toast right" }));
+
+  await waitFor(() => expect(within(regions[1]!).getByText("Right toast")).toBeVisible());
+  expect(within(regions[0]!).queryByText("Right toast")).toBeNull();
+});
+
+it("a provider without toastManager shows toasts added with toast()", async () => {
+  await Default.run();
+  const body = within(document.body);
+  toast({ title: "Default manager", timeout: 0 });
+
+  await waitFor(() => expect(body.getByText("Default manager")).toBeVisible());
 });
 
 it("a shown toast appears in a live region with its text, and closing it from the keyboard removes it", async () => {
