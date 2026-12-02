@@ -162,6 +162,7 @@ export const GroupedOpen: Story = {
     await userEvent.click(canvas.getByRole("combobox", { name: "Label" }));
     await userEvent.keyboard("{ArrowDown}");
     await waitFor(() => expect(screen.getByRole("group", { name: "Area" })).toBeVisible());
-    await expect(screen.getByText("4 labels")).toBeVisible();
+    // Base UI writes the status a moment after the popup opens, so that it is announced.
+    await waitFor(() => expect(screen.getByText("4 labels")).toBeVisible(), { timeout: 3000 });
   },
 };
