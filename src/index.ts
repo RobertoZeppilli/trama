@@ -406,6 +406,14 @@ export type {
   CommandSeparatorProps,
   CommandShortcutProps,
 } from "./components/command";
+export { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "./components/input-otp";
+export type { InputOTPGroupProps, InputOTPProps, InputOTPSeparatorProps, InputOTPSlotProps } from "./components/input-otp";
+export { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "./components/avatar";
+export type { AvatarBadgeProps, AvatarFallbackProps, AvatarGroupCountProps, AvatarGroupProps, AvatarImageProps, AvatarProps } from "./components/avatar";
+export { ScrollArea, ScrollBar } from "./components/scroll-area";
+export type { ScrollAreaProps, ScrollBarProps } from "./components/scroll-area";
+export { DirectionProvider, useDirection } from "./components/direction-provider";
+export type { DirectionProviderProps } from "./components/direction-provider";
 // Public so that swizzled components can import them from the package.
 export { cn } from "./lib/cn";
 export { classes } from "./lib/responsive";
