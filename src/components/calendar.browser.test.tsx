@@ -8,9 +8,9 @@ const { Default } = composeStories(stories);
 it("Calendar: right arrow moves focus from the focused day to the next one", async () => {
   await Default.run();
   const canvas = within(document.body);
-  const day = canvas.getByRole("button", { name: /June 10th, 2026/ });
+  const day = canvas.getByRole("button", { name: /June 10, 2026/ });
   await userEvent.click(day);
   expect(day).toHaveFocus();
   await userEvent.keyboard("{ArrowRight}");
-  expect(canvas.getByRole("button", { name: /June 11th, 2026/ })).toHaveFocus();
+  expect(canvas.getByRole("button", { name: /June 11, 2026/ })).toHaveFocus();
 });
