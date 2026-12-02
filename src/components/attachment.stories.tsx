@@ -101,9 +101,10 @@ export const Vertical: Story = {
 };
 
 export const Clickable: Story = {
+  // The click of the trigger bubbles to the card.
   args: { onClick: fn() },
-  render: ({ onClick }) => (
-    <Attachment>
+  render: (args) => (
+    <Attachment {...args}>
       <AttachmentMedia>{file}</AttachmentMedia>
       <AttachmentContent>
         <AttachmentTitle>research-summary.pdf</AttachmentTitle>
@@ -112,7 +113,7 @@ export const Clickable: Story = {
       <AttachmentActions>
         <AttachmentAction aria-label="Remove research-summary.pdf">{cross}</AttachmentAction>
       </AttachmentActions>
-      <AttachmentTrigger aria-label="Preview research-summary.pdf" onClick={onClick} />
+      <AttachmentTrigger aria-label="Preview research-summary.pdf" />
     </Attachment>
   ),
 };

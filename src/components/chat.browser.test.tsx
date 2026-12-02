@@ -28,7 +28,10 @@ it("message: the assistant sits at the start, the user at the end, mirrored", as
   expect(userBubble!.right).toBeLessThan(userAvatar!.left);
   expect(userBubble!.left).toBeGreaterThan(assistantBubble!.left);
   const footer = body().getByText("Delivered");
-  expect(getComputedStyle(footer).justifyContent).toBe("flex-end");
+  const text = document.createRange();
+  text.selectNodeContents(footer);
+  const padding = parseFloat(getComputedStyle(footer).paddingRight);
+  expect(text.getBoundingClientRect().right).toBeCloseTo(footer.getBoundingClientRect().right - padding, 0);
 });
 
 it("bubble: a className on BubbleContent beats the variant surface", async () => {

@@ -538,6 +538,54 @@ export type {
   ItemSeparatorProps,
   ItemTitleProps,
 } from "./components/item";
+export { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "./components/bubble";
+export type { BubbleContentProps, BubbleGroupProps, BubbleProps, BubbleReactionsProps } from "./components/bubble";
+export { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "./components/message";
+export type { MessageAvatarProps, MessageContentProps, MessageFooterProps, MessageGroupProps, MessageHeaderProps, MessageProps } from "./components/message";
+export {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentTitle,
+  AttachmentTrigger,
+} from "./components/attachment";
+export type {
+  AttachmentActionProps,
+  AttachmentActionsProps,
+  AttachmentContentProps,
+  AttachmentDescriptionProps,
+  AttachmentGroupProps,
+  AttachmentMediaProps,
+  AttachmentProps,
+  AttachmentTitleProps,
+  AttachmentTriggerProps,
+} from "./components/attachment";
+export { Marker, MarkerContent, MarkerIcon } from "./components/marker";
+export type { MarkerContentProps, MarkerIconProps, MarkerProps } from "./components/marker";
+export {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "./components/trace";
+export type {
+  TraceCollapsibleContentProps,
+  TraceCollapsibleProps,
+  TraceCollapsibleTriggerProps,
+  TraceDescriptionProps,
+  TraceIconProps,
+  TraceLineProps,
+  TraceProps,
+  TraceTitleProps,
+} from "./components/trace";
 // Public so that swizzled components can import them from the package.
 export { cn } from "./lib/cn";
 export { classes } from "./lib/responsive";
