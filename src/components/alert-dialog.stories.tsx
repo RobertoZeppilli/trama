@@ -48,6 +48,31 @@ export const Default: Story = {};
 
 export const Open: Story = { args: { defaultOpen: true } };
 
+export const Destructive: Story = {
+  args: { defaultOpen: true },
+  render: (args) => (
+    <div className="p-4">
+      <AlertDialog {...args}>
+        <AlertDialogTrigger>Delete account</AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+            <AlertDialogDescription>This removes your data for good and can't be undone.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel variant="ghost" size="lg">
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction variant="destructive" size="lg">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  ),
+};
+
 export const Small: Story = {
   args: { defaultOpen: true },
   render: (args) => (

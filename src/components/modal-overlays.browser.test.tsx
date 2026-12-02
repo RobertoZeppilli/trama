@@ -5,7 +5,23 @@ import * as alertDialogStories from "./alert-dialog.stories";
 import * as sheetStories from "./sheet.stories";
 
 const { Default: SheetDefault } = composeStories(sheetStories);
-const { Default: AlertDefault } = composeStories(alertDialogStories);
+const { Default: AlertDefault, Destructive } = composeStories(alertDialogStories);
+
+it("alert dialog: action and cancel take the variant and size of Button", async () => {
+  await Destructive.run();
+  const dialog = await waitFor(() => within(document.body).getByRole("alertdialog"));
+  const action = within(dialog).getByRole("button", { name: "Delete" });
+  const cancel = within(dialog).getByRole("button", { name: "Cancel" });
+  const probe = dialog.appendChild(document.createElement("div"));
+  probe.style.backgroundColor = "var(--ui-destructive)";
+  const destructive = getComputedStyle(probe).backgroundColor;
+  probe.remove();
+  expect(getComputedStyle(action).backgroundColor).toBe(destructive);
+  // ghost has no background of its own; lg is h-9
+  expect(getComputedStyle(cancel).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+  expect(getComputedStyle(action).height).toBe("36px");
+  expect(getComputedStyle(cancel).height).toBe("36px");
+});
 
 it("sheet: repeated Tab keeps focus inside it, Escape closes it and focus returns to the trigger", async () => {
   await SheetDefault.run();
