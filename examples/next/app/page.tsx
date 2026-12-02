@@ -1,4 +1,5 @@
 import { Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Field, FieldDescription, FieldError, FieldLabel, Input, Menu, MenuContent, MenuItem, MenuTrigger, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Stack, ToastProvider } from "@robzepdev/trama";
+import { Calendar } from "@robzepdev/trama/calendar";
 import { ThemeSwitch } from "./theme-switch";
 import { ToastDemo } from "./toast-demo";
 
@@ -64,6 +65,7 @@ export default function Page() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <Calendar mode="single" defaultMonth={new Date(2026, 0, 1)} className="w-fit rounded-lg border-ui border-border" />
       <ToastProvider>
         <ToastDemo />
       </ToastProvider>

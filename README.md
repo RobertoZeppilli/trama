@@ -1,5 +1,21 @@
 # trama
 
+## Subpaths
+
+Most components come from `@robzepdev/trama`. The ones built on an external library have their own import path, and the library is an optional peer dependency: you install it only if you import that path.
+
+| Import path | Components | Peer dependency |
+| --- | --- | --- |
+| `@robzepdev/trama/calendar` | `Calendar`, `CalendarDayButton` | `react-day-picker@^10` |
+
+```sh
+pnpm add react-day-picker@^10
+```
+
+```tsx
+import { Calendar } from "@robzepdev/trama/calendar";
+```
+
 ## Using trama with an AI agent
 
 Paste this block into the `AGENTS.md` (or `CLAUDE.md`) of the project that installs `@robzepdev/trama`. The last line makes the agent load the docs shipped in the package, so they always match the installed version.

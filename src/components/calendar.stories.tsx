@@ -4,11 +4,7 @@ import type { DateRange } from "react-day-picker";
 import { expect, userEvent, within } from "storybook/test";
 import { Calendar } from "./calendar";
 
-// Fixed dates keep the stories, and their axe runs, the same every day.
-const month = new Date(2026, 5, 1);
-const today = new Date(2026, 5, 18);
-const june = (day: number) => new Date(2026, 5, day);
-
+// Fixed `defaultMonth` and `today` keep the stories, and their axe runs, the same every day.
 const meta = {
   title: "Calendar",
   component: Calendar,
@@ -17,24 +13,26 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function SingleCalendar() {
-  const [date, setDate] = useState<Date | undefined>(june(10));
-  return <Calendar mode="single" selected={date} onSelect={setDate} defaultMonth={month} today={today} />;
-}
+export const Default: Story = {
+  render: function Single() {
+    const [date, setDate] = useState<Date | undefined>(new Date(2026, 5, 10));
+    return <Calendar mode="single" selected={date} onSelect={setDate} defaultMonth={new Date(2026, 5)} today={new Date(2026, 5, 18)} />;
+  },
+};
 
-export const Default: Story = { render: () => <SingleCalendar /> };
+export const Range: Story = {
+  render: function TwoMonthRange() {
+    const [range, setRange] = useState<DateRange | undefined>({ from: new Date(2026, 5, 8), to: new Date(2026, 5, 20) });
+    return <Calendar mode="range" selected={range} onSelect={setRange} numberOfMonths={2} defaultMonth={new Date(2026, 5)} today={new Date(2026, 5, 18)} />;
+  },
+};
 
-function RangeCalendar() {
-  const [range, setRange] = useState<DateRange | undefined>({ from: june(8), to: june(20) });
-  return <Calendar mode="range" selected={range} onSelect={setRange} defaultMonth={month} today={today} numberOfMonths={2} />;
-}
-
-export const Range: Story = { render: () => <RangeCalendar /> };
-
-export const Multiple: Story = { render: () => <Calendar mode="multiple" defaultMonth={month} today={today} selected={[june(3), june(4), june(24)]} /> };
+export const Multiple: Story = {
+  render: () => <Calendar mode="multiple" selected={[new Date(2026, 5, 3), new Date(2026, 5, 4), new Date(2026, 5, 24)]} defaultMonth={new Date(2026, 5)} today={new Date(2026, 5, 18)} />,
+};
 
 export const Dropdown: Story = {
-  render: () => <Calendar mode="single" captionLayout="dropdown" defaultMonth={month} today={today} startMonth={new Date(2020, 0)} endMonth={new Date(2030, 11)} />,
+  render: () => <Calendar mode="single" captionLayout="dropdown" startMonth={new Date(2020, 0)} endMonth={new Date(2030, 11)} defaultMonth={new Date(2026, 5)} today={new Date(2026, 5, 18)} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.selectOptions(canvas.getByRole("combobox", { name: /month/i }), "0");
@@ -43,25 +41,25 @@ export const Dropdown: Story = {
 };
 
 export const Disabled: Story = {
-  render: () => <Calendar mode="single" defaultMonth={month} today={today} disabled={[{ before: june(5) }, { dayOfWeek: [0, 6] }]} />,
+  render: () => <Calendar mode="single" disabled={[{ before: new Date(2026, 5, 5) }, { dayOfWeek: [0, 6] }]} defaultMonth={new Date(2026, 5)} today={new Date(2026, 5, 18)} />,
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole("button", { name: /June 1, 2026/ })).toBeDisabled();
   },
 };
 
-export const WeekNumbers: Story = { render: () => <Calendar mode="single" showWeekNumber defaultMonth={month} today={today} /> };
+export const WeekNumbers: Story = { render: () => <Calendar mode="single" showWeekNumber defaultMonth={new Date(2026, 5)} today={new Date(2026, 5, 18)} /> };
 
 export const WithoutOutsideDays: Story = {
-  render: () => <Calendar mode="single" showOutsideDays={false} defaultMonth={month} today={today} />,
+  render: () => <Calendar mode="single" showOutsideDays={false} defaultMonth={new Date(2026, 5)} today={new Date(2026, 5, 18)} />,
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).queryByRole("button", { name: /May 31, 2026/ })).toBeNull();
   },
 };
 
-export const OutlineButtons: Story = { render: () => <Calendar mode="single" buttonVariant="outline" defaultMonth={month} today={today} /> };
+export const OutlineButtons: Story = { render: () => <Calendar mode="single" buttonVariant="outline" defaultMonth={new Date(2026, 5)} today={new Date(2026, 5, 18)} /> };
 
 export const Styled: Story = {
-  render: () => <Calendar mode="single" selected={june(10)} defaultMonth={month} today={today} className="rounded-lg border-ui border-border p-4" />,
+  render: () => <Calendar mode="single" selected={new Date(2026, 5, 10)} defaultMonth={new Date(2026, 5)} today={new Date(2026, 5, 18)} className="rounded-lg border-ui border-border p-4" />,
   play: async ({ canvasElement }) => {
     const root = canvasElement.querySelector<HTMLElement>('[data-slot="calendar"]')!;
     const selected = within(canvasElement).getByRole("button", { name: /June 10, 2026/ });

@@ -100,7 +100,7 @@ export interface CalendarDayButtonProps extends Omit<ButtonProps, "variant" | "s
 
 /** The button of one day, used by `Calendar`. Wrap it in `components.DayButton` to add content to the days. */
 export function CalendarDayButton({ className, day: _day, modifiers, ref, ...props }: CalendarDayButtonProps) {
-  const node = useRef<HTMLElement>(null);
+  const node = useRef<HTMLButtonElement>(null);
   // `!`: the handle is attached after the button, so the node exists.
   useImperativeHandle(ref, () => node.current!, []);
   // react-day-picker moves the focus by flagging the day that must take it.
