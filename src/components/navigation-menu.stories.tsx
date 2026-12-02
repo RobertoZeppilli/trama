@@ -14,7 +14,8 @@ const meta = {
   title: "NavigationMenu",
   component: NavigationMenu,
   // The popup lives in a portal outside the story root, so axe has to look at the whole body.
-  parameters: { a11y: { context: "body" }, layout: "fullscreen" },
+  // Base UI's focus guards are aria-hidden tabbable sentinels that pass focus on at once; axe forgives them only in modal popups.
+  parameters: { a11y: { context: { include: "body", exclude: "[data-base-ui-focus-guard]" } }, layout: "fullscreen" },
 } satisfies Meta<typeof NavigationMenu>;
 
 export default meta;

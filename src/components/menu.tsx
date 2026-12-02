@@ -1,19 +1,10 @@
 "use client";
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { createContext, useContext, useState, type ComponentProps } from "react";
+import { useContext, useState, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { Button } from "./button";
-
-// Each part resolves className the same way: Base UI allows a string or a function of its state.
-function merge<S>(base: string, className: string | ((state: S) => string | undefined) | undefined) {
-  return (state: S) => cn(base, typeof className === "function" ? className(state) : className);
-}
-
-// The popup is portaled to <body>, away from the data-theme / data-scheme of the subtree it opens from.
-// The trigger registers itself here so the popup can read them back.
-// State rather than a ref: a menu that starts open mounts its popup before the trigger's ref is attached.
-const TriggerContext = createContext<[HTMLElement | null, (node: HTMLElement | null) => void]>([null, () => {}]);
+import { merge, themeRef, TriggerContext, triggerRef } from "./overlay";
 
 export interface MenuProps extends MenuPrimitive.Root.Props {}
 
@@ -32,46 +23,19 @@ export interface MenuTriggerProps extends MenuPrimitive.Trigger.Props {}
 /** Button that opens the menu. */
 export function MenuTrigger({ ref, ...props }: MenuTriggerProps) {
   const [, setTrigger] = useContext(TriggerContext);
-  return (
-    <MenuPrimitive.Trigger
-      data-slot="menu-trigger"
-      render={<Button variant="outline" />}
-      {...props}
-      ref={(node: HTMLButtonElement | null) => {
-        setTrigger(node);
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      }}
-    />
-  );
+  return <MenuPrimitive.Trigger data-slot="menu-trigger" render={<Button variant="outline" />} {...props} ref={triggerRef(setTrigger, ref)} />;
 }
 
 export interface MenuContentProps
   extends MenuPrimitive.Popup.Props,
-    Pick<MenuPrimitive.Positioner.Props, "side" | "align" | "sideOffset"> {}
+    Pick<MenuPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset"> {}
 
 /** Popup with the list of items, in a portal. It takes the theme and scheme of the subtree the trigger is in. */
-export function MenuContent({ className, side, align, sideOffset = 4, ...props }: MenuContentProps) {
+export function MenuContent({ className, side, align, sideOffset = 4, alignOffset, ...props }: MenuContentProps) {
   const [trigger] = useContext(TriggerContext);
   return (
     <MenuPrimitive.Portal>
-      <MenuPrimitive.Positioner
-        // Read when the popup mounts, so each opening takes the current theme and scheme of the trigger's subtree.
-        ref={(node) => {
-          if (!node || !trigger) return;
-          for (const key of ["theme", "scheme"] as const) {
-            const owner = trigger.closest<HTMLElement>(`[data-${key}]`);
-            const value = owner?.dataset[key];
-            // <html> is an ancestor of the portal too: inheriting keeps the popup following later changes on it.
-            if (value === undefined || owner === document.documentElement) delete node.dataset[key];
-            else node.dataset[key] = value;
-          }
-        }}
-        side={side}
-        align={align}
-        sideOffset={sideOffset}
-        className="z-50"
-      >
+      <MenuPrimitive.Positioner ref={themeRef(trigger)} side={side} align={align} sideOffset={sideOffset} alignOffset={alignOffset} className="z-50">
         <MenuPrimitive.Popup
           data-slot="menu-content"
           {...props}
@@ -95,11 +59,19 @@ export function MenuSubContent({ side = "right", align = "start", sideOffset = 0
 const itemClasses =
   "relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50";
 
-export interface MenuItemProps extends MenuPrimitive.Item.Props {}
+const itemVariants = {
+  default: "",
+  destructive: "text-destructive data-highlighted:bg-destructive data-highlighted:text-destructive-foreground",
+} as const;
+
+export interface MenuItemProps extends MenuPrimitive.Item.Props {
+  /** `destructive` marks an action that deletes or can't be undone. Same values as shadcn/ui. @default "default" */
+  variant?: keyof typeof itemVariants;
+}
 
 /** One action. `onClick` runs when it is activated; the menu then closes. */
-export function MenuItem({ className, ...props }: MenuItemProps) {
-  return <MenuPrimitive.Item data-slot="menu-item" {...props} className={merge(itemClasses, className)} />;
+export function MenuItem({ className, variant = "default", ...props }: MenuItemProps) {
+  return <MenuPrimitive.Item data-slot="menu-item" data-variant={variant} {...props} className={merge(cn(itemClasses, itemVariants[variant]), className)} />;
 }
 
 export interface MenuCheckboxItemProps extends MenuPrimitive.CheckboxItem.Props {}
