@@ -1,3 +1,9 @@
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./components/accordion";
+export type { AccordionContentProps, AccordionItemProps, AccordionProps, AccordionTriggerProps } from "./components/accordion";
+export { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./components/collapsible";
+export type { CollapsibleContentProps, CollapsibleProps, CollapsibleTriggerProps } from "./components/collapsible";
+export { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/tabs";
+export type { TabsContentProps, TabsListProps, TabsProps, TabsTriggerProps } from "./components/tabs";
 export { Alert, AlertDescription, AlertTitle } from "./components/alert";
 export type { AlertDescriptionProps, AlertProps, AlertTitleProps } from "./components/alert";
 export { AspectRatio } from "./components/aspect-ratio";
