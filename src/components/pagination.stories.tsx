@@ -52,13 +52,13 @@ export const Sizes: Story = {
 
 export const TranslatedLabels: Story = {
   render: () => (
-    <Pagination aria-label="Paginazione">
+    <Pagination aria-label="Seitennavigation">
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious href="#1" text="Indietro" aria-label="Indietro, pagina precedente" />
+          <PaginationPrevious href="#1" text="Zurück" aria-label="Zurück, vorherige Seite" />
         </PaginationItem>
         <PaginationItem>
-          <PaginationNext href="#3" text="Avanti" aria-label="Avanti, pagina successiva" />
+          <PaginationNext href="#3" text="Weiter" aria-label="Weiter, nächste Seite" />
         </PaginationItem>
       </PaginationContent>
     </Pagination>
