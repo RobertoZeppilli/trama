@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { page, userEvent as realUser } from "vitest/browser";
 import * as stories from "./sidebar.stories";
 
-const { Default, Icon } = composeStories(stories);
+const { Default, Icon, Labelled, LabelledNotCollapsible } = composeStories(stories);
 
 const body = () => within(document.body);
 const slot = (name: string) => document.querySelector<HTMLElement>(`[data-slot="${name}"]`)!;
@@ -37,6 +37,16 @@ it("the rail toggles the sidebar, also when it is off screen", async () => {
   expect(slot("sidebar")).toHaveAttribute("data-state", "collapsed");
   await realUser.click(slot("sidebar-rail"));
   expect(slot("sidebar")).toHaveAttribute("data-state", "expanded");
+});
+
+// axe only reports `aria-prohibited-attr` as incomplete on an element with text, so the stories alone don't catch this.
+it("on desktop aria-label is not put on an element without a role", async () => {
+  await page.viewport(1280, 900);
+  for (const story of [Labelled, LabelledNotCollapsible]) {
+    await story.run();
+    expect(body().getByRole("link", { name: "Home" })).toBeVisible();
+    expect(document.querySelector('[aria-label="Main navigation"]')).toBeNull();
+  }
 });
 
 it("below the mobile breakpoint SidebarTrigger opens the sidebar in a sheet", async () => {

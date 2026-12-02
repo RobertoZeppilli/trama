@@ -211,11 +211,22 @@ const skeletons: Story = { render: (args) => <Example {...args} loading /> };
 
 export const Loading: Story = { ...skeletons };
 
-export const Mobile: Story = {
-  globals: { viewport: { value: "mobile1" } },
-  play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Toggle Sidebar" }));
-    const dialog = await waitFor(() => within(document.body).getByRole("dialog", { name: "Sidebar" }));
-    await expect(within(dialog).getByRole("link", { name: "Home" })).toBeVisible();
-  },
-};
+function opensSheet(name: string): Story {
+  return {
+    globals: { viewport: { value: "mobile1" } },
+    play: async ({ canvasElement }) => {
+      await userEvent.click(within(canvasElement).getByRole("button", { name: "Toggle Sidebar" }));
+      const dialog = await waitFor(() => within(document.body).getByRole("dialog", { name }));
+      await expect(within(dialog).getByRole("link", { name: "Home" })).toBeVisible();
+    },
+  };
+}
+
+export const Mobile: Story = { ...opensSheet("Sidebar") };
+
+// `aria-label` names the mobile sheet; axe checks that no element without a role receives it.
+export const Labelled: Story = { args: { "aria-label": "Main navigation" } };
+
+export const LabelledNotCollapsible: Story = { args: { "aria-label": "Main navigation", collapsible: "none" } };
+
+export const LabelledMobile: Story = { ...opensSheet("Main navigation"), args: { "aria-label": "Main navigation" } };
