@@ -14,6 +14,14 @@ One page per component (props, `variant`/`size` values, examples): [docs/index.m
 - `className` is merged with the internal classes and wins on conflicts. Do not restyle a component with a global stylesheet.
 - Use only the documented `variant` and `size` values. Do not invent new ones.
 
+## Subpaths
+
+A component that needs an external library is imported from its own subpath, never from `@robzepdev/trama`. The library is an optional peer dependency: install it in the project that imports the subpath.
+
+| Import | Install |
+| --- | --- |
+| `import { Calendar } from "@robzepdev/trama/calendar"` | `pnpm add react-day-picker@^10` |
+
 ## Layout recipes
 
 `Stack`, `Grid`, `Switcher` and `Split` are components. For the rest, compose them with Tailwind utilities on the design tokens:

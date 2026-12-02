@@ -36,6 +36,17 @@ describe("agent docs", () => {
     }
   });
 
+  it("documents the components of a subpath, with its import path, its peer and the props of every selection mode", () => {
+    const page = read("docs/calendar.md");
+    expect(page).toContain('import { Calendar } from "@robzepdev/trama/calendar";');
+    expect(page).toContain("pnpm add react-day-picker@^10");
+    for (const prop of ["mode", "selected", "onSelect", "buttonVariant", "ref"]) expect(page).toContain(`### \`${prop}\``);
+    expect(page).not.toContain("No description.");
+    expect(read("docs/calendar-day-button.md")).toContain('import { CalendarDayButton } from "@robzepdev/trama/calendar";');
+    expect(read("docs/index.md")).toContain("[Calendar](./calendar.md) (`@robzepdev/trama/calendar`)");
+    expect(read("docs/button.md")).toContain('import { Button } from "@robzepdev/trama";');
+  });
+
   it("names the pages of acronym components word by word", () => {
     expect(["InputOTP", "InputOTPSlot", "ScrollArea"].map(pageName)).toEqual(["input-otp", "input-otp-slot", "scroll-area"]);
   });

@@ -2,7 +2,8 @@ import { defineConfig } from "tsdown";
 
 // unbundle keeps one file per module, so "use client" stays only on the files that declare it.
 export default defineConfig({
-  entry: ["src/index.ts"],
+  // One entry per public path: `.` and each subpath of `exports` in package.json (ADR 0003).
+  entry: ["src/index.ts", "src/calendar.ts"],
   format: "esm",
   unbundle: true,
   dts: true,

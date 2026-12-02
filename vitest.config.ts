@@ -10,6 +10,8 @@ export default defineConfig({
       {
         // Tailwind must run so the utilities exist when computed styles are read.
         plugins: [tailwindcss()],
+        // Pre-bundled up front: discovered mid-run, an optional peer makes Vite reload and fail the tests.
+        optimizeDeps: { include: ["react-day-picker"] },
         test: {
           name: "browser",
           include: ["src/**/*.browser.test.tsx"],
@@ -20,6 +22,7 @@ export default defineConfig({
       },
       {
         plugins: [storybookTest({ configDir: ".storybook" })],
+        optimizeDeps: { include: ["react-day-picker"] },
         test: {
           name: "storybook",
           browser: { enabled: true, headless: true, provider: playwright(), instances: [{ browser: "chromium" }] },
