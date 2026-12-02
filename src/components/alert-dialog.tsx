@@ -3,7 +3,7 @@
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 import { useContext, useState } from "react";
 import { cn } from "../lib/cn";
-import { Button } from "./button";
+import { Button, type ButtonProps } from "./button";
 import { merge, themeRef, TriggerContext, triggerRef } from "./overlay";
 
 export interface AlertDialogProps extends AlertDialogPrimitive.Root.Props {}
@@ -84,16 +84,26 @@ export function AlertDialogDescription({ className, ...props }: AlertDialogDescr
   );
 }
 
-export interface AlertDialogActionProps extends AlertDialogPrimitive.Close.Props {}
-
-/** Button that confirms and closes the alert dialog. */
-export function AlertDialogAction(props: AlertDialogActionProps) {
-  return <AlertDialogPrimitive.Close data-slot="alert-dialog-action" render={<Button />} {...props} />;
+export interface AlertDialogActionProps extends AlertDialogPrimitive.Close.Props {
+  /** Visual emphasis, as on `Button`. @default "default" */
+  variant?: NonNullable<ButtonProps["variant"]>;
+  /** Height and padding, as on `Button`. @default "default" */
+  size?: NonNullable<ButtonProps["size"]>;
 }
 
-export interface AlertDialogCancelProps extends AlertDialogPrimitive.Close.Props {}
+/** Button that confirms and closes the alert dialog. */
+export function AlertDialogAction({ variant = "default", size = "default", ...props }: AlertDialogActionProps) {
+  return <AlertDialogPrimitive.Close data-slot="alert-dialog-action" render={<Button variant={variant} size={size} />} {...props} />;
+}
+
+export interface AlertDialogCancelProps extends AlertDialogPrimitive.Close.Props {
+  /** Visual emphasis, as on `Button`. @default "outline" */
+  variant?: NonNullable<ButtonProps["variant"]>;
+  /** Height and padding, as on `Button`. @default "default" */
+  size?: NonNullable<ButtonProps["size"]>;
+}
 
 /** Button that dismisses the alert dialog. */
-export function AlertDialogCancel(props: AlertDialogCancelProps) {
-  return <AlertDialogPrimitive.Close data-slot="alert-dialog-cancel" render={<Button variant="outline" />} {...props} />;
+export function AlertDialogCancel({ variant = "outline", size = "default", ...props }: AlertDialogCancelProps) {
+  return <AlertDialogPrimitive.Close data-slot="alert-dialog-cancel" render={<Button variant={variant} size={size} />} {...props} />;
 }
