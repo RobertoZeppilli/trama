@@ -17,7 +17,8 @@ export function componentExports(indexSource: string): { name: string; file: str
   );
 }
 
-export const pageName = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+// The second replace splits an acronym from the next word: InputOTPSlot -> input-otp-slot.
+export const pageName = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/([A-Z])([A-Z][a-z])/g, "$1-$2").toLowerCase();
 
 interface Prop {
   name: string;
@@ -107,7 +108,8 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
 
       const propsSymbol = checker.getSymbolAtPosition(path, positionOf(`interface ${name}Props`));
       if (!propsSymbol) throw new Error(`Cannot resolve ${name}Props in ${file}`);
-      const componentSymbol = checker.getSymbolAtPosition(path, positionOf(`function ${name}`));
+      // A component re-exported unchanged (DirectionProvider) is a `const`, so that it can carry its own TSDoc.
+      const componentSymbol = checker.getSymbolAtPosition(path, positionOf(`${source.includes(`export const ${name} =`) ? "const" : "function"} ${name}`));
 
       const props = checker
         .getPropertiesOfType(checker.getDeclaredTypeOfSymbol(propsSymbol))

@@ -36,6 +36,10 @@ describe("agent docs", () => {
     }
   });
 
+  it("names the pages of acronym components word by word", () => {
+    expect(["InputOTP", "InputOTPSlot", "ScrollArea"].map(pageName)).toEqual(["input-otp", "input-otp-slot", "scroll-area"]);
+  });
+
   it("documents toast() in the index, with signature and example", () => {
     const index = read("docs/index.md");
     expect(index).toContain("toast(options)");
