@@ -25,5 +25,5 @@ Every PR that touches `src/` or `themes/` includes a changeset (`pnpm changeset`
 ## tai
 
 ```json
-{ "dev": "pnpm exec storybook dev --port {porta} --host {host} --ci" }
+{ "dev": "pnpm exec storybook dev --port {porta} --host {host} --ci", "domini": ["ui.shadcn.com"] }
 ```
