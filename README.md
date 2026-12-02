@@ -1,4 +1,4 @@
-# trama
+# Trama
 
 ## Using trama with an AI agent
 
