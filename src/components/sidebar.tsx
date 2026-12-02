@@ -59,13 +59,13 @@ export interface SidebarProps extends React.ComponentProps<"div"> {
 
 /**
  * Navigation column of an app, with the parts of shadcn/ui, inside a `SidebarProvider`. Below the `md` breakpoint it opens in a `Sheet`
- * named after `aria-label` (default "Sidebar"). Set `--sidebar-width` and `--sidebar-width-icon` on the provider to resize it.
+ * named after `aria-label` (default "Sidebar"); elsewhere `aria-label` is dropped, as the column has no role to carry it. Set `--sidebar-width` and `--sidebar-width-icon` on the provider to resize it.
  * Differs from shadcn/ui: it is painted with the `card` and `accent` tokens, as the contract has no `sidebar` colors; an off-canvas
  * sidebar that is closed is also hidden from keyboard and screen readers; `SidebarProvider` writes no cookie (persist `open` with
  * `onOpenChange`, which gets no event details) and ignores a shortcut another handler already prevented; `SidebarTrigger` has
  * `aria-expanded`; `SidebarRail` is hidden from screen readers, which have the trigger; `SidebarMenuSkeleton` has a fixed text width.
  */
-export function Sidebar({ side = "left", variant = "sidebar", collapsible = "offcanvas", className, children, ...props }: SidebarProps) {
+export function Sidebar({ side = "left", variant = "sidebar", collapsible = "offcanvas", className, children, "aria-label": ariaLabel, ...props }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
   if (collapsible === "none") {
@@ -81,7 +81,7 @@ export function Sidebar({ side = "left", variant = "sidebar", collapsible = "off
       <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetThemeAnchor />
         <SheetContent data-slot="sidebar" data-mobile="true" side={side} {...props} className={cn("w-72 gap-0 bg-card p-0 text-card-foreground", className)}>
-          <SheetTitle className="sr-only">{props["aria-label"] ?? "Sidebar"}</SheetTitle>
+          <SheetTitle className="sr-only">{ariaLabel ?? "Sidebar"}</SheetTitle>
           {children}
         </SheetContent>
       </Sheet>
