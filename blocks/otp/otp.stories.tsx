@@ -19,13 +19,18 @@ export const Default: Story = {};
 export const EmptySubmit: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
+    const first = canvas.getAllByRole("textbox", { name: "Verification code" })[0]!;
+    const border = getComputedStyle(first).borderTopColor;
     await userEvent.click(canvas.getByRole("button", { name: "Verify" }));
-    const first = canvas.getByLabelText("Verification code");
-    await waitFor(() => expect(first).toHaveAttribute("aria-invalid", "true"));
-    const error = canvasElement.querySelector<HTMLElement>('[data-slot="field-error"]')!;
+    const error = await waitFor(() => {
+      const element = canvasElement.querySelector<HTMLElement>('[data-slot="field-error"]');
+      if (!element?.textContent) throw new Error("no error shown");
+      return element;
+    });
     await expect(error).toBeVisible();
-    await expect(error).not.toBeEmptyDOMElement();
-    await expect(first).toHaveAccessibleDescription(expect.stringContaining(error.textContent));
+    await expect(canvas.getByRole("group", { name: "Verification code" })).toHaveAccessibleDescription(error.textContent!);
+    // Base UI marks the slots with data-invalid, not aria-invalid: check what is painted.
+    await waitFor(() => expect(getComputedStyle(first).borderTopColor).not.toBe(border));
     await expect(args.onSubmit).not.toHaveBeenCalled();
   },
 };
@@ -33,7 +38,7 @@ export const EmptySubmit: Story = {
 export const Submit: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByLabelText("Verification code"));
+    await userEvent.click(canvas.getAllByRole("textbox", { name: "Verification code" })[0]!);
     await userEvent.keyboard("123456");
     await userEvent.click(canvas.getByRole("button", { name: "Verify" }));
     await waitFor(() => expect(args.onSubmit).toHaveBeenCalledOnce());
