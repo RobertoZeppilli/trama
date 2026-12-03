@@ -1,0 +1,5 @@
+{
+  "description": "Dashboard content without a shell: metric cards, a revenue bar chart and a table of recent orders.",
+  "components": ["card", "chart", "table"],
+  "dependencies": { "recharts": "^3" }
+}
