@@ -1,0 +1,41 @@
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+
+const dirs: string[] = [];
+afterEach(() => {
+  for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
+function consumer(): string {
+  const dir = mkdtempSync(join(tmpdir(), "trama-cli-app-shell-"));
+  dirs.push(dir);
+  // The lockfile lookup stops at the repository root.
+  mkdirSync(join(dir, ".git"));
+  return dir;
+}
+
+const files = (dir: string) =>
+  readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name).slice(dir.length + 1).replaceAll("\\", "/"))
+    .sort();
+
+describe("trama add, app shell Blocks", () => {
+  it.each(["app-shell", "app-shell-icon", "app-shell-inset", "app-shell-floating"])("copies %s, which needs only trama", (block) => {
+    const dir = consumer();
+    const result = spawnSync(process.execPath, [resolve("src/cli.ts"), "add", block, "--cwd", dir], { encoding: "utf8", timeout: 30_000 });
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(0);
+    expect(files(dir)).toEqual([`components/blocks/${block}/${block}.tsx`]);
+    const copy = readFileSync(join(dir, `components/blocks/${block}/${block}.tsx`), "utf8");
+    expect(copy).toBe(readFileSync(resolve(`blocks/${block}/${block}.tsx`), "utf8"));
+    // No other Block and no external package: only the package and its subpaths.
+    const imports = [...copy.matchAll(/\b(?:from|import)\s*\(?\s*"([^"]+)"/g)].map((match) => match[1]!);
+    expect(imports.length).toBeGreaterThan(0);
+    expect(imports.filter((specifier) => !/^@robzepdev\/trama(\/|$)/.test(specifier))).toEqual([]);
+    expect(result.stdout).not.toContain("Install the dependencies");
+  });
+});
