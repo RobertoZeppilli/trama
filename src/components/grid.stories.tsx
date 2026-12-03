@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Grid } from "./grid";
-import { box, Widths } from "./story-widths";
+import { box, Widths } from "./story-widths.fixture";
 
 const meta = { title: "Grid", component: Grid } satisfies Meta<typeof Grid>;
 

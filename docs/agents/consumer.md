@@ -28,6 +28,10 @@ A component that needs an external library is imported from its own subpath, nev
 | `import { Questionnaire } from "@robzepdev/trama/questionnaire"` | `pnpm add @shadcn/react@^0.3` |
 | `import { CodeBlock } from "@robzepdev/trama/code-block"` | `pnpm add shiki@^4` |
 
+## Swizzle
+
+When `className` and the props are not enough, `pnpm exec trama swizzle <component>` copies the source into `components/trama/` (under `src/` if present). The copy belongs to your project: import the component from it, and know that package updates no longer reach it.
+
 ## Layout recipes
 
 `Stack`, `Grid`, `Switcher` and `Split` are components. For the rest, compose them with Tailwind utilities on the design tokens:

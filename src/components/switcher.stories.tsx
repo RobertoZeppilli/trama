@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Switcher } from "./switcher";
-import { box, Widths } from "./story-widths";
+import { box, Widths } from "./story-widths.fixture";
 
 const meta = { title: "Switcher", component: Switcher } satisfies Meta<typeof Switcher>;
 
