@@ -47,6 +47,15 @@ describe("agent docs", () => {
     expect(read("docs/button.md")).toContain('import { Button } from "@robzepdev/trama";');
   });
 
+  it("documents every Chart component on its subpath, with its peer and no undocumented prop", () => {
+    for (const name of ["ChartContainer", "ChartTooltip", "ChartTooltipContent", "ChartLegend", "ChartLegendContent"]) {
+      const page = read(`docs/${pageName(name)}.md`);
+      expect(page).toContain(`import { ${name} } from "@robzepdev/trama/chart";`);
+      expect(page).toContain("pnpm add recharts@^3");
+      expect(page, name).not.toContain("No description.");
+    }
+  });
+
   it("names the pages of acronym components word by word", () => {
     expect(["InputOTP", "InputOTPSlot", "ScrollArea"].map(pageName)).toEqual(["input-otp", "input-otp-slot", "scroll-area"]);
   });
