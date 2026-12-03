@@ -114,7 +114,7 @@ export function MessageScrollerButton({ className, direction = "end", variant = 
       direction={direction}
       render={render ?? <Button variant={variant} size={size} />}
       className={cn(
-        "absolute left-1/2 -translate-x-1/2 shadow-md transition-all duration-200 motion-reduce:transition-none",
+        "absolute left-1/2 -translate-x-1/2 shadow-md transition-all motion-reduce:transition-none",
         "data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0",
         direction === "end" ? "bottom-4" : "top-4",
         className,

@@ -100,6 +100,8 @@ export const ScrolledUp: Story = {
     // At the end there is nothing to scroll to, so only the button towards the start shows.
     await expectShown(toEnd, false);
     await expectShown(button(canvasElement, "start"), true);
+    // While it is still scrolling on its own, the scroller does not take a move without wheel, touch or keys as the reader's.
+    await waitFor(() => expect(viewport).not.toHaveAttribute("data-autoscrolling"));
     viewport.scrollTop = 100;
     await expectShown(toEnd, true);
     await userEvent.click(canvas.getByRole("button", { name: "Add message" }));
