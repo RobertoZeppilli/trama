@@ -20,7 +20,8 @@ const peers = [
 export default defineConfig({
   test: {
     projects: [
-      { test: { name: "unit", include: ["tests/**/*.test.ts"] } },
+      { test: { name: "unit", include: ["tests/**/*.test.ts"], exclude: ["tests/cli/**"] } },
+      { test: { name: "cli", environment: "node", include: ["tests/cli/**/*.test.ts"] } },
       {
         // Tailwind must run so the utilities exist when computed styles are read.
         plugins: [tailwindcss()],
