@@ -10,7 +10,7 @@ afterEach(() => {
 });
 
 function consumer(): string {
-  const dir = mkdtempSync(join(tmpdir(), "trama-cli-app-shell-"));
+  const dir = mkdtempSync(join(tmpdir(), "trama-cli-blocks-"));
   dirs.push(dir);
   // The lockfile lookup stops at the repository root.
   mkdirSync(join(dir, ".git"));
@@ -23,8 +23,8 @@ const files = (dir: string) =>
     .map((entry) => join(entry.parentPath, entry.name).slice(dir.length + 1).replaceAll("\\", "/"))
     .sort();
 
-describe("trama add, app shell Blocks", () => {
-  it.each(["app-shell", "app-shell-icon", "app-shell-inset", "app-shell-floating"])("copies %s, which needs only trama", (block) => {
+describe("trama add, shipped Blocks", () => {
+  it.each(["app-shell", "app-shell-icon", "app-shell-inset", "app-shell-floating", "login", "signup", "otp"])("copies %s, which needs only trama", (block) => {
     const dir = consumer();
     const result = spawnSync(process.execPath, [resolve("src/cli.ts"), "add", block, "--cwd", dir], { encoding: "utf8", timeout: 30_000 });
     expect(result.stderr).toBe("");

@@ -1,0 +1,5 @@
+{
+  "description": "Full page log in form in a card: email, password and the submit button.",
+  "components": ["card", "field", "input", "button"],
+  "dependencies": {}
+}
