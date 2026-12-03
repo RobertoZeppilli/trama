@@ -54,6 +54,9 @@
   },
   "files": [
     "CHANGELOG.md",
+    "blocks",
+    "!blocks/**/*.stories.tsx",
+    "!blocks/**/*.test.tsx",
     "dist",
     "src/components",
     "!src/components/**/*.stories.tsx",

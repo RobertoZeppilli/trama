@@ -1,0 +1,5 @@
+{
+  "description": "Fixture Block used by the tests of trama add.",
+  "components": ["button", "calendar"],
+  "dependencies": { "react-day-picker": "^10" }
+}
