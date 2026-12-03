@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { generateAgentDocs } from "../../scripts/agent-docs";
+import { generateLlmsTxt } from "../../scripts/llms-txt";
 
 // An installed package in small: the CLI next to the docs generated from this repo, so no build is needed.
 const pkg = mkdtempSync(join(tmpdir(), "trama-cli-docs-"));
@@ -60,15 +61,19 @@ describe("trama docs", () => {
   });
 
   it("lists and prints the Blocks of the package", () => {
-    mkdirSync(join(docs, "blocks"), { recursive: true });
-    const content = "# LoginForm\n\nA login form.\n";
-    writeFileSync(join(docs, "blocks", "login-form.md"), content);
-    try {
-      expect(trama("docs").stdout).toMatch(/^Blocks:\r?\n\s+LoginForm$/m);
-      expect(trama("docs", "login-form").stdout).toBe(content);
-      expect(JSON.parse(trama("docs", "login-form", "--json").stdout)).toEqual({ name: "LoginForm", type: "block", content });
-    } finally {
-      rmSync(join(docs, "blocks"), { recursive: true, force: true });
-    }
+    expect(trama("docs").stdout.split(/^Blocks:\r?$/m)[1]).toMatch(/^\s+Login\r?$/m);
+    const content = page("blocks/login.md");
+    expect(trama("docs", "login").stdout).toBe(content);
+    expect(JSON.parse(trama("docs", "login", "--json").stdout)).toEqual({ name: "Login", type: "block", content });
   });
+
+  it("prints exactly the pages that llms.txt links", () => {
+    const site = join(pkg, "site");
+    generateLlmsTxt({ root: process.cwd(), outDir: site });
+    const linked = [...readFileSync(join(site, "llms.txt"), "utf8").matchAll(/\]\(([^)]+)\)/g)].map((match) => readFileSync(join(site, match[1]!), "utf8"));
+    const printed: { content: string }[] = JSON.parse(trama("docs", "--json").stdout);
+    expect(linked.sort()).toEqual(printed.map((entry) => entry.content).sort());
+    // By name too: a Block and a component sharing one would hide a page.
+    expect(trama("docs", "date-picker").stdout).toBe(readFileSync(join(site, "docs/blocks/date-picker.md"), "utf8"));
+  }, 60_000);
 });
