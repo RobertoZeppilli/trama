@@ -101,6 +101,14 @@ describe("agent docs", () => {
     expect(read("docs/select.md")).not.toContain("Fruits");
   });
 
+  it("states in dist/AGENTS.md what needs a major release and how something is deprecated", () => {
+    const section = read("AGENTS.md").split(/^## /m).find((s) => s.startsWith("Stability"));
+    expect(section, "dist/AGENTS.md has no Stability section").toBeDefined();
+    for (const point of ["incompatible change", "`cn`", "`Responsive`", "subpath", "commands and flags", "`block.json`", "content of the Blocks", "visual change", "`@deprecated`", "minor", "next major"]) {
+      expect(section).toContain(point);
+    }
+  });
+
   it("writes a consumer-only dist/AGENTS.md that points at the index and the changelog", () => {
     const agents = read("AGENTS.md");
     expect(agents).toContain("docs/index.md");

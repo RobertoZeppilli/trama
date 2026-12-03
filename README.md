@@ -51,6 +51,19 @@ Docs for each component, with props, values and examples:
 
 `version-packages` updates the version in the markers and in the heading; `pnpm test` fails when they differ from `package.json`.
 
+## Stability
+
+From 1.0.0 a major release happens only for an incompatible change: one that can break your project when you update without touching your code. That means removing or renaming a prop, a `variant` or `size` value, a part, a `data-slot` attribute, a token of the token contract or an import path. The promise also covers:
+
+- `cn` and the `Responsive` type;
+- the subpath import paths, and which path each component comes from;
+- the CLI commands and flags;
+- the format of `block.json`.
+
+It does not cover the content of the Blocks, which you copy and own, or a visual change inside an existing theme.
+
+A deprecated API is marked `@deprecated` in a minor release and keeps working until the next major, which removes it.
+
 ## For maintainers
 
 Releases are driven by Changesets through `.github/workflows/release.yml`. On every push to `main` the workflow keeps a "Version packages" PR open; merging it publishes to npm, tags the commit and creates the GitHub Release.
