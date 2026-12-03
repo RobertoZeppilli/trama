@@ -10,6 +10,8 @@ Most components come from `@robzepdev/trama`. The ones built on an external libr
 | `@robzepdev/trama/chart` | `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent` | `recharts@^3` |
 | `@robzepdev/trama/carousel` | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` | `embla-carousel-react@^8` |
 | `@robzepdev/trama/resizable` | `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` | `react-resizable-panels@^4` |
+| `@robzepdev/trama/message-scroller` | `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton` | `@shadcn/react@^0.3` |
+| `@robzepdev/trama/questionnaire` | `Questionnaire` and its `Questionnaire*` parts | `@shadcn/react@^0.3` |
 
 Install only the library of the path you import, for example:
 

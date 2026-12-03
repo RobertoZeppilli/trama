@@ -145,7 +145,8 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
         .map(({ prop, symbols }): Prop => {
           const types = symbols.map((s) => {
             const type = checker.getTypeOfSymbol(s);
-            return (type ? checker.typeToString(type) : "unknown").replace(/\s+/g, " ");
+            // `NonNullable<X | undefined>`, needed by `exactOptionalPropertyTypes` to redeclare a prop, reads as X.
+            return (type ? checker.typeToString(type) : "unknown").replace(/\s+/g, " ").replace(/NonNullable<(.+) \| undefined>/, "$1");
           });
           const tags = symbols.flatMap((s) => s.getJsDocTags(checker));
           return {
@@ -167,7 +168,8 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
       }
 
       const description = componentSymbol?.getDocumentationComment(checker).trim() ?? "";
-      const peers = optionalPeers.filter((peer) => source.includes(`from "${peer}"`)).map((peer) => `${peer}@${pkg.peerDependencies[peer]}`);
+      // A peer may be imported by one of its subpaths, such as `@shadcn/react/questionnaire`.
+      const peers = optionalPeers.filter((peer) => source.includes(`from "${peer}"`) || source.includes(`from "${peer}/`)).map((peer) => `${peer}@${pkg.peerDependencies[peer]}`);
       writeFileSync(join(outDir, "docs", `${pageName(name)}.md`), renderPage({ name, specifier, peers, description, props, domProps: own.length < all.length, examples }));
       const subpath = specifier === pkg.name ? "" : ` (\`${specifier}\`)`;
       index.push(`- [${name}](./${pageName(name)}.md)${subpath}: ${description.split(/(?<=\.)\s/)[0] ?? ""}`.trimEnd());
