@@ -7,6 +7,9 @@ Most components come from `@robzepdev/trama`. The ones built on an external libr
 | Import path | Components | Peer dependency |
 | --- | --- | --- |
 | `@robzepdev/trama/calendar` | `Calendar`, `CalendarDayButton` | `react-day-picker@^10` |
+| `@robzepdev/trama/chart` | `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent` | `recharts@^3` |
+
+Install only the library of the path you import, for example:
 
 ```sh
 pnpm add react-day-picker@^10

@@ -18,6 +18,10 @@
       "types": "./dist/calendar.d.mts",
       "default": "./dist/calendar.mjs"
     },
+    "./chart": {
+      "types": "./dist/chart.d.mts",
+      "default": "./dist/chart.mjs"
+    },
     "./styles.css": "./styles.css",
     "./themes/*.css": "./themes/*.css"
   },
@@ -46,10 +50,14 @@
     "react": "^19",
     "react-day-picker": "^10",
     "react-dom": "^19",
+    "recharts": "^3",
     "tailwindcss": "^4"
   },
   "peerDependenciesMeta": {
     "react-day-picker": {
+      "optional": true
+    },
+    "recharts": {
       "optional": true
     }
   },
