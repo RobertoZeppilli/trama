@@ -10,6 +10,8 @@
     "exactOptionalPropertyTypes": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
+    // Node runs the scripts as they are, so they import each other with the .ts extension.
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     // Blocks import the package by name, as in a consumer; in the repo it is the sources.
