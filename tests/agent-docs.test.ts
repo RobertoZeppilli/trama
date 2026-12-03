@@ -56,6 +56,21 @@ describe("agent docs", () => {
     }
   });
 
+  it("documents every Carousel and Resizable component on its subpath, with its peer and no undocumented prop", () => {
+    const subpaths = [
+      { subpath: "carousel", peer: "embla-carousel-react@^8", names: ["Carousel", "CarouselContent", "CarouselItem", "CarouselPrevious", "CarouselNext"] },
+      { subpath: "resizable", peer: "react-resizable-panels@^4", names: ["ResizablePanelGroup", "ResizablePanel", "ResizableHandle"] },
+    ];
+    for (const { subpath, peer, names } of subpaths) {
+      for (const name of names) {
+        const page = read(`docs/${pageName(name)}.md`);
+        expect(page).toContain(`import { ${name} } from "@robzepdev/trama/${subpath}";`);
+        expect(page).toContain(`pnpm add ${peer}`);
+        expect(page, name).not.toContain("No description.");
+      }
+    }
+  });
+
   it("names the pages of acronym components word by word", () => {
     expect(["InputOTP", "InputOTPSlot", "ScrollArea"].map(pageName)).toEqual(["input-otp", "input-otp-slot", "scroll-area"]);
   });

@@ -22,6 +22,14 @@
       "types": "./dist/chart.d.mts",
       "default": "./dist/chart.mjs"
     },
+    "./carousel": {
+      "types": "./dist/carousel.d.mts",
+      "default": "./dist/carousel.mjs"
+    },
+    "./resizable": {
+      "types": "./dist/resizable.d.mts",
+      "default": "./dist/resizable.mjs"
+    },
     "./styles.css": "./styles.css",
     "./themes/*.css": "./themes/*.css"
   },
@@ -47,14 +55,22 @@
     "build:example": "pnpm build && pnpm --filter trama-example-next build"
   },
   "peerDependencies": {
+    "embla-carousel-react": "^8",
     "react": "^19",
     "react-day-picker": "^10",
     "react-dom": "^19",
+    "react-resizable-panels": "^4",
     "recharts": "^3",
     "tailwindcss": "^4"
   },
   "peerDependenciesMeta": {
+    "embla-carousel-react": {
+      "optional": true
+    },
     "react-day-picker": {
+      "optional": true
+    },
+    "react-resizable-panels": {
       "optional": true
     },
     "recharts": {
