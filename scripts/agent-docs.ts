@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 // shortcut: typescript/unstable/sync has no stability guarantee, hence typescript is pinned to ~7.0; recheck the API on every minor bump.
@@ -101,6 +101,31 @@ toast.close(id);
 \`\`\`
 `;
 
+// One page per folder of blocks/, from its block.json. The title is the exported name: app-shell -> AppShell.
+function writeBlockPages(blocksDir: string, outDir: string): void {
+  mkdirSync(outDir, { recursive: true });
+  for (const entry of readdirSync(blocksDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const manifest: { description: string; components: string[]; dependencies: Record<string, string> } = JSON.parse(readFileSync(join(blocksDir, entry.name, "block.json"), "utf8"));
+    const title = entry.name.replace(/(?:^|-)([a-z])/g, (_, letter: string) => letter.toUpperCase());
+    const list = (heading: string, items: string[]) => (items.length ? ["", `## ${heading}`, "", ...items.map((item) => `- \`${item}\``)] : []);
+    const page = [
+      `# ${title}`,
+      "",
+      manifest.description,
+      "",
+      "A Block: copy it into your project, which then owns it.",
+      "",
+      "```sh",
+      `pnpm exec trama add ${entry.name}`,
+      "```",
+      ...list("Components", manifest.components),
+      ...list("Dependencies", Object.entries(manifest.dependencies).map(([name, range]) => `${name}@${range}`)),
+    ];
+    writeFileSync(join(outDir, `${entry.name}.md`), page.join("\n") + "\n");
+  }
+}
+
 export function generateAgentDocs({ root, outDir }: { root: string; outDir: string }): void {
   const pkg: Package = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   const components = entryPoints(pkg).flatMap(({ specifier, source }) => componentExports(readFileSync(join(root, source), "utf8")).map((c) => ({ ...c, specifier })));
@@ -180,6 +205,7 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
     api.close();
   }
 
+  writeBlockPages(join(root, "blocks"), join(outDir, "docs", "blocks"));
   writeFileSync(join(outDir, "AGENTS.md"), readFileSync(join(root, "docs/agents/consumer.md"), "utf8"));
 }
 

@@ -69,7 +69,7 @@
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc",
     "build": "tsdown && node scripts/agent-docs.ts",
-    "build:storybook": "storybook build",
+    "build:storybook": "storybook build && node scripts/llms-txt.ts",
     "prepack": "pnpm build",
     "changeset": "changeset",
     "release": "node scripts/release.ts",
