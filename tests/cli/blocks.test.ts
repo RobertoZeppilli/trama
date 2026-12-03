@@ -39,19 +39,22 @@ describe("trama add, shipped Blocks", () => {
     expect(result.stdout).not.toContain("Install the dependencies");
   });
 
-  it("copies dashboard and prints recharts with the range of the Chart peer", () => {
+  it.each([
+    ["dashboard", "@robzepdev/trama/chart", "recharts"],
+    ["chat", "@robzepdev/trama/message-scroller", "@shadcn/react"],
+  ])("copies %s, which imports %s, and prints %s with the range of its peer", (block, subpath, peer) => {
     const dir = consumer();
-    const result = spawnSync(process.execPath, [resolve("src/cli.ts"), "add", "dashboard", "--cwd", dir], { encoding: "utf8", timeout: 30_000 });
+    const result = spawnSync(process.execPath, [resolve("src/cli.ts"), "add", block, "--cwd", dir], { encoding: "utf8", timeout: 30_000 });
     expect(result.stderr).toBe("");
     expect(result.status).toBe(0);
-    expect(files(dir)).toEqual(["components/blocks/dashboard/dashboard.tsx"]);
-    const copy = readFileSync(join(dir, "components/blocks/dashboard/dashboard.tsx"), "utf8");
-    expect(copy).toBe(readFileSync(resolve("blocks/dashboard/dashboard.tsx"), "utf8"));
-    // No other Block: only the package, its subpaths and the declared recharts.
+    expect(files(dir)).toEqual([`components/blocks/${block}/${block}.tsx`]);
+    const copy = readFileSync(join(dir, `components/blocks/${block}/${block}.tsx`), "utf8");
+    expect(copy).toBe(readFileSync(resolve(`blocks/${block}/${block}.tsx`), "utf8"));
+    // No other Block: only the package, its subpaths and the declared dependency.
     const imports = [...copy.matchAll(/\b(?:from|import)\s*\(?\s*"([^"]+)"/g)].map((match) => match[1]!);
-    expect(imports).toContain("@robzepdev/trama/chart");
-    expect(imports.filter((specifier) => !/^(@robzepdev\/trama(\/.*)?|recharts)$/.test(specifier))).toEqual([]);
+    expect(imports).toContain(subpath);
+    expect(imports.filter((specifier) => specifier !== peer && !/^@robzepdev\/trama(\/|$)/.test(specifier))).toEqual([]);
     const { peerDependencies } = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
-    expect(result.stdout).toContain(`npm install recharts@${peerDependencies.recharts}`);
+    expect(result.stdout).toContain(`npm install ${peer}@${peerDependencies[peer]}`);
   });
 });
