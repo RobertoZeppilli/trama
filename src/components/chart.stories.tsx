@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, Pie, PieChart, PolarAngleAxis, PolarGrid, Radar, RadarChart, XAxis } from "recharts";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig, type ChartTooltipContentProps } from "./chart";
 
 const meta = {
@@ -168,6 +168,28 @@ export const HiddenLegendIcons: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText("Desktop")).toBeVisible();
     await expect(canvas.queryByTestId("icon")).toBeNull();
+  },
+};
+
+const legendHandlers = { onClick: fn(), onMouseEnter: fn(), onMouseLeave: fn() };
+
+export const LegendHandlers: Story = {
+  render: () => (
+    <ChartContainer config={config} className="w-full max-w-xl">
+      <BarChart data={data}>
+        <ChartLegend {...legendHandlers} content={<ChartLegendContent />} />
+        <Bar dataKey="desktop" fill="var(--color-desktop)" isAnimationActive={false} />
+        <Bar dataKey="mobile" fill="var(--color-mobile)" isAnimationActive={false} />
+      </BarChart>
+    </ChartContainer>
+  ),
+  play: async ({ canvasElement }) => {
+    const item = await within(canvasElement).findByText("Desktop");
+    await userEvent.click(item);
+    await userEvent.unhover(item);
+    for (const handler of Object.values(legendHandlers)) {
+      await expect(handler).toHaveBeenLastCalledWith(expect.objectContaining({ dataKey: "desktop" }), 0, expect.anything());
+    }
   },
 };
 
