@@ -3,6 +3,20 @@ import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
+// Pre-bundled up front: discovered mid-run, an optional peer makes Vite reload and fail the tests.
+const peers = [
+  "react-day-picker",
+  "recharts",
+  "embla-carousel-react",
+  "react-resizable-panels",
+  "@shadcn/react/message-scroller",
+  "@shadcn/react/questionnaire",
+  "shiki/core",
+  "shiki/engine/javascript",
+  // CodeBlock imports each grammar on first use.
+  ...["css", "diff", "html", "javascript", "json", "jsx", "markdown", "python", "shellscript", "sql", "tsx", "typescript", "yaml"].map((lang) => `shiki/langs/${lang}.mjs`),
+];
+
 export default defineConfig({
   test: {
     projects: [
@@ -10,8 +24,7 @@ export default defineConfig({
       {
         // Tailwind must run so the utilities exist when computed styles are read.
         plugins: [tailwindcss()],
-        // Pre-bundled up front: discovered mid-run, an optional peer makes Vite reload and fail the tests.
-        optimizeDeps: { include: ["react-day-picker", "recharts", "embla-carousel-react", "react-resizable-panels", "@shadcn/react/message-scroller", "@shadcn/react/questionnaire"] },
+        optimizeDeps: { include: peers },
         test: {
           name: "browser",
           include: ["src/**/*.browser.test.tsx"],
@@ -22,7 +35,7 @@ export default defineConfig({
       },
       {
         plugins: [storybookTest({ configDir: ".storybook" })],
-        optimizeDeps: { include: ["react-day-picker", "recharts", "embla-carousel-react", "react-resizable-panels", "@shadcn/react/message-scroller", "@shadcn/react/questionnaire"] },
+        optimizeDeps: { include: peers },
         test: {
           name: "storybook",
           browser: { enabled: true, headless: true, provider: playwright(), instances: [{ browser: "chromium" }] },

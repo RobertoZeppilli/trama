@@ -38,6 +38,10 @@
       "types": "./dist/questionnaire.d.mts",
       "default": "./dist/questionnaire.mjs"
     },
+    "./code-block": {
+      "types": "./dist/code-block.d.mts",
+      "default": "./dist/code-block.mjs"
+    },
     "./styles.css": "./styles.css",
     "./themes/*.css": "./themes/*.css"
   },
@@ -70,6 +74,7 @@
     "react-dom": "^19",
     "react-resizable-panels": "^4",
     "recharts": "^3",
+    "shiki": "^4",
     "tailwindcss": "^4"
   },
   "peerDependenciesMeta": {
@@ -86,6 +91,9 @@
       "optional": true
     },
     "recharts": {
+      "optional": true
+    },
+    "shiki": {
       "optional": true
     }
   },

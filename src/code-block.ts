@@ -1,0 +1,2 @@
+// Subpath `@robzepdev/trama/code-block` (ADR 0003): never export it from index.ts, which must not reach shiki.
+export { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockFooter, CodeBlockHeader, CodeBlockLine, CodeBlockTitle, useHighlightedCode, type CodeBlockActionsProps, type CodeBlockContentProps, type CodeBlockCopyButtonProps, type CodeBlockFooterProps, type CodeBlockHeaderProps, type CodeBlockLineProps, type CodeBlockProps, type CodeBlockTitleProps } from "./components/code-block";
