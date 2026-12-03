@@ -24,7 +24,7 @@ const files = (dir: string) =>
     .sort();
 
 describe("trama add, shipped Blocks", () => {
-  it.each(["app-shell", "app-shell-icon", "app-shell-inset", "app-shell-floating", "login", "signup", "otp"])("copies %s, which needs only trama", (block) => {
+  it.each(["app-shell", "app-shell-icon", "app-shell-inset", "app-shell-floating", "login", "signup", "otp", "not-found"])("copies %s, which needs only trama", (block) => {
     const dir = consumer();
     const result = spawnSync(process.execPath, [resolve("src/cli.ts"), "add", block, "--cwd", dir], { encoding: "utf8", timeout: 30_000 });
     expect(result.stderr).toBe("");

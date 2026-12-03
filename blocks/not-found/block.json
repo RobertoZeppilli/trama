@@ -1,0 +1,5 @@
+{
+  "description": "Full page not found message: centered Empty with a title, a description and a link back home.",
+  "components": ["empty", "button"],
+  "dependencies": {}
+}
