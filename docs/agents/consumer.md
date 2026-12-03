@@ -22,6 +22,8 @@ A component that needs an external library is imported from its own subpath, nev
 | --- | --- |
 | `import { Calendar } from "@robzepdev/trama/calendar"` | `pnpm add react-day-picker@^10` |
 | `import { ChartContainer } from "@robzepdev/trama/chart"` | `pnpm add recharts@^3` |
+| `import { Carousel } from "@robzepdev/trama/carousel"` | `pnpm add embla-carousel-react@^8` |
+| `import { ResizablePanelGroup } from "@robzepdev/trama/resizable"` | `pnpm add react-resizable-panels@^4` |
 
 ## Layout recipes
 
