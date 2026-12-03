@@ -1,9 +1,24 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+// shortcut: typescript/unstable/sync has no stability guarantee, hence typescript is pinned to ~7.0; recheck the API on every minor bump.
 import { API, SymbolFlags } from "typescript/unstable/sync";
 
-// Value exports of src/index.ts, one per component: `export { Button } from "./components/button"`.
+interface Package {
+  name: string;
+  exports: Record<string, string | { default: string }>;
+  peerDependencies: Record<string, string>;
+  peerDependenciesMeta?: Record<string, { optional?: boolean }>;
+}
+
+// Every public JavaScript path of the package, `.` and the subpaths of ADR 0003: the `exports` entries that point into dist/.
+function entryPoints({ name, exports }: Package): { specifier: string; source: string }[] {
+  return Object.entries(exports).flatMap(([path, target]) =>
+    typeof target === "string" ? [] : [{ specifier: name + path.slice(1), source: target.default.replace("./dist/", "src/").replace(/\.mjs$/, ".ts") }],
+  );
+}
+
+// Value exports of an entry point, one per component: `export { Button } from "./components/button"`.
 // `export type { ... }` does not match, so types are skipped.
 export function componentExports(indexSource: string): { name: string; file: string }[] {
   return [...indexSource.matchAll(/export\s*\{([^}]*)\}\s*from\s*"([^"]+)"/g)].flatMap(([, names, path]) =>
@@ -16,7 +31,8 @@ export function componentExports(indexSource: string): { name: string; file: str
   );
 }
 
-export const pageName = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+// The second replace splits an acronym from the next word: InputOTPSlot -> input-otp-slot.
+export const pageName = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/([A-Z])([A-Z][a-z])/g, "$1-$2").toLowerCase();
 
 interface Prop {
   name: string;
@@ -28,12 +44,15 @@ interface Prop {
 
 interface Component {
   name: string;
+  specifier: string;
+  peers: string[];
   description: string;
   props: Prop[];
+  domProps: boolean;
   examples: string[];
 }
 
-function renderPage({ name, description, props, examples }: Component): string {
+function renderPage({ name, specifier, peers, description, props, domProps, examples }: Component): string {
   const sections = props.map((p) =>
     [
       `### \`${p.name}\``,
@@ -48,13 +67,13 @@ function renderPage({ name, description, props, examples }: Component): string {
     description,
     "",
     "```tsx",
-    `import { ${name} } from "@robzepdev/trama";`,
+    `import { ${name} } from "${specifier}";`,
     "```",
     "",
+    ...(peers.length ? ["Needs an optional peer dependency, installed in your project:", "", "```sh", `pnpm add ${peers.join(" ")}`, "```", ""] : []),
     "## Props",
     "",
-    "Every other prop of the underlying DOM element is accepted as well.",
-    "",
+    ...(domProps ? ["Every other prop of the underlying DOM element is accepted as well.", ""] : []),
     sections.join("\n\n"),
   ];
   if (examples.length) out.push("", "## Examples", "", ...examples.flatMap((e) => ["```tsx", e, "```", ""]));
@@ -82,8 +101,35 @@ toast.close(id);
 \`\`\`
 `;
 
+// One page per folder of blocks/, from its block.json. The title is the exported name: app-shell -> AppShell.
+function writeBlockPages(blocksDir: string, outDir: string): void {
+  mkdirSync(outDir, { recursive: true });
+  for (const entry of readdirSync(blocksDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const manifest: { description: string; components: string[]; dependencies: Record<string, string> } = JSON.parse(readFileSync(join(blocksDir, entry.name, "block.json"), "utf8"));
+    const title = entry.name.replace(/(?:^|-)([a-z])/g, (_, letter: string) => letter.toUpperCase());
+    const list = (heading: string, items: string[]) => (items.length ? ["", `## ${heading}`, "", ...items.map((item) => `- \`${item}\``)] : []);
+    const page = [
+      `# ${title}`,
+      "",
+      manifest.description,
+      "",
+      "A Block: copy it into your project, which then owns it.",
+      "",
+      "```sh",
+      `pnpm exec trama add ${entry.name}`,
+      "```",
+      ...list("Components", manifest.components),
+      ...list("Dependencies", Object.entries(manifest.dependencies).map(([name, range]) => `${name}@${range}`)),
+    ];
+    writeFileSync(join(outDir, `${entry.name}.md`), page.join("\n") + "\n");
+  }
+}
+
 export function generateAgentDocs({ root, outDir }: { root: string; outDir: string }): void {
-  const components = componentExports(readFileSync(join(root, "src/index.ts"), "utf8"));
+  const pkg: Package = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const components = entryPoints(pkg).flatMap(({ specifier, source }) => componentExports(readFileSync(join(root, source), "utf8")).map((c) => ({ ...c, specifier })));
+  const optionalPeers = Object.entries(pkg.peerDependenciesMeta ?? {}).flatMap(([peer, meta]) => (meta.optional ? [peer] : []));
   mkdirSync(join(outDir, "docs"), { recursive: true });
 
   const api = new API({ cwd: root });
@@ -91,36 +137,49 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
     const snapshot = api.updateSnapshot({ openFiles: components.map((c) => join(root, c.file)) });
     const index: string[] = [];
 
-    for (const { name, file } of components) {
+    for (const { name, file, specifier } of components) {
       const path = join(root, file);
       const project = snapshot.getDefaultProjectForFile(path);
       if (!project) throw new Error(`No TypeScript project contains ${file}`);
       const { checker } = project;
       const source = readFileSync(path, "utf8");
       const positionOf = (needle: string) => {
-        const at = source.indexOf(needle);
+        // `\b`: "function Calendar" must not match `function CalendarRoot`.
+        const at = source.search(new RegExp(`${needle}\\b`));
         if (at < 0) throw new Error(`${file} must contain "${needle}"`);
         // Position of the identifier, which is the last word of the needle.
         return at + needle.length - needle.split(" ").pop()!.length;
       };
 
-      const propsSymbol = checker.getSymbolAtPosition(path, positionOf(`interface ${name}Props`));
+      // A `type` when the props are a union, such as the selection modes of Calendar.
+      const propsSymbol = checker.getSymbolAtPosition(path, positionOf(`${source.includes(`type ${name}Props =`) ? "type" : "interface"} ${name}Props`));
       if (!propsSymbol) throw new Error(`Cannot resolve ${name}Props in ${file}`);
-      const componentSymbol = checker.getSymbolAtPosition(path, positionOf(`function ${name}`));
+      // A component re-exported unchanged (DirectionProvider) is a `const`, so that it can carry its own TSDoc.
+      const componentSymbol = checker.getSymbolAtPosition(path, positionOf(`${source.includes(`export const ${name} =`) ? "const" : "function"} ${name}`));
 
-      const props = checker
-        .getPropertiesOfType(checker.getDeclaredTypeOfSymbol(propsSymbol))
-        // Plain DOM attributes come from @types/react and are not part of this library's API.
-        .filter((s) => !s.declarations.every((d) => d.path.includes("/@types/react/")))
-        .map((s): Prop => {
-          const type = checker.getTypeOfSymbol(s);
-          const tags = s.getJsDocTags(checker);
+      const declared = checker.getDeclaredTypeOfSymbol(propsSymbol);
+      // A union only has the properties common to all its members, so each member is read on its own.
+      const members = (declared.isUnionType() ? declared.getTypes() : [declared]).map((m) => checker.getPropertiesOfType(m));
+      const names = new Set(members.flatMap((m) => m.map((s) => s.name)));
+
+      const all = [...names].map((prop) => ({ prop, symbols: members.flatMap((m) => m.filter((s) => s.name === prop)) }));
+      // Plain DOM attributes come from @types/react and are not part of this library's API.
+      const own = all.filter(({ symbols }) => !symbols.every((s) => s.declarations.every((d) => d.path.includes("/@types/react/"))));
+
+      const props = own
+        .map(({ prop, symbols }): Prop => {
+          const types = symbols.map((s) => {
+            const type = checker.getTypeOfSymbol(s);
+            // `NonNullable<X | undefined>`, needed by `exactOptionalPropertyTypes` to redeclare a prop, reads as X.
+            return (type ? checker.typeToString(type) : "unknown").replace(/\s+/g, " ").replace(/NonNullable<(.+) \| undefined>/, "$1");
+          });
+          const tags = symbols.flatMap((s) => s.getJsDocTags(checker));
           return {
-            name: s.name,
-            type: (type ? checker.typeToString(type) : "unknown").replace(/\s+/g, " "),
-            optional: (s.flags & SymbolFlags.Optional) !== 0,
+            name: prop,
+            type: [...new Set(types)].join(" | "),
+            optional: symbols.length < members.length || symbols.some((s) => (s.flags & SymbolFlags.Optional) !== 0),
             default: tags.find((t) => t.name === "default")?.text?.trim(),
-            description: s.getDocumentationComment(checker).trim(),
+            description: symbols.map((s) => s.getDocumentationComment(checker).trim()).find(Boolean) ?? "",
           };
         })
         .sort((a, b) => a.name.localeCompare(b.name));
@@ -134,8 +193,11 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
       }
 
       const description = componentSymbol?.getDocumentationComment(checker).trim() ?? "";
-      writeFileSync(join(outDir, "docs", `${pageName(name)}.md`), renderPage({ name, description, props, examples }));
-      index.push(`- [${name}](./${pageName(name)}.md): ${description.split(/(?<=\.)\s/)[0] ?? ""}`.trimEnd());
+      // A peer may be imported by one of its subpaths, such as `@shadcn/react/questionnaire`.
+      const peers = optionalPeers.filter((peer) => source.includes(`from "${peer}"`) || source.includes(`from "${peer}/`)).map((peer) => `${peer}@${pkg.peerDependencies[peer]}`);
+      writeFileSync(join(outDir, "docs", `${pageName(name)}.md`), renderPage({ name, specifier, peers, description, props, domProps: own.length < all.length, examples }));
+      const subpath = specifier === pkg.name ? "" : ` (\`${specifier}\`)`;
+      index.push(`- [${name}](./${pageName(name)}.md)${subpath}: ${description.split(/(?<=\.)\s/)[0] ?? ""}`.trimEnd());
     }
 
     writeFileSync(join(outDir, "docs", "index.md"), `# trama components\n\n${index.join("\n")}\n\n${TOAST_SECTION}`);
@@ -143,6 +205,7 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
     api.close();
   }
 
+  writeBlockPages(join(root, "blocks"), join(outDir, "docs", "blocks"));
   writeFileSync(join(outDir, "AGENTS.md"), readFileSync(join(root, "docs/agents/consumer.md"), "utf8"));
 }
 

@@ -1,0 +1,5 @@
+{
+  "description": "Settings content without a shell: section navigation beside a profile form with name, email and bio.",
+  "components": ["split", "field", "input", "textarea", "button"],
+  "dependencies": {}
+}

@@ -1,6 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
-import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from "./menu";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "./menu";
 
 const onSelect = fn();
 
@@ -39,6 +54,62 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Open: Story = { args: { defaultOpen: true } };
+
+export const WithSubmenu: Story = {
+  render: () => (
+    <div className="p-4">
+      <Menu>
+        <MenuTrigger>Actions</MenuTrigger>
+        <MenuContent>
+          <MenuItem>
+            Rename
+            <MenuShortcut>⌘R</MenuShortcut>
+          </MenuItem>
+          <MenuSub>
+            <MenuSubTrigger>Share</MenuSubTrigger>
+            <MenuSubContent>
+              <MenuItem>Email</MenuItem>
+              <MenuItem>Link</MenuItem>
+            </MenuSubContent>
+          </MenuSub>
+        </MenuContent>
+      </Menu>
+    </div>
+  ),
+  parameters: { a11y: { context: "body" }, layout: "fullscreen" },
+};
+
+export const WithCheckboxItem: Story = {
+  render: () => (
+    <div className="p-4">
+      <Menu>
+        <MenuTrigger>View</MenuTrigger>
+        <MenuContent>
+          <MenuCheckboxItem>Show grid</MenuCheckboxItem>
+          <MenuCheckboxItem defaultChecked>Show rulers</MenuCheckboxItem>
+        </MenuContent>
+      </Menu>
+    </div>
+  ),
+  parameters: { a11y: { context: "body" }, layout: "fullscreen" },
+};
+
+export const WithRadioItems: Story = {
+  render: () => (
+    <div className="p-4">
+      <Menu defaultOpen>
+        <MenuTrigger>Sort</MenuTrigger>
+        <MenuContent>
+          <MenuRadioGroup defaultValue="name">
+            <MenuRadioItem value="name">Name</MenuRadioItem>
+            <MenuRadioItem value="date">Date</MenuRadioItem>
+          </MenuRadioGroup>
+        </MenuContent>
+      </Menu>
+    </div>
+  ),
+  parameters: { a11y: { context: "body" }, layout: "fullscreen" },
+};
 
 export const InThemedSubtree: Story = {
   args: { defaultOpen: true },

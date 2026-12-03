@@ -1,0 +1,5 @@
+{
+  "description": "Full page one-time code form in a card: six digit InputOTP and the submit button.",
+  "components": ["card", "field", "input-otp", "button"],
+  "dependencies": {}
+}

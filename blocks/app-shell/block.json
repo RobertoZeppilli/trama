@@ -1,0 +1,5 @@
+{
+  "description": "App page shell: an off-canvas sidebar, a header with its trigger and a breadcrumb, and the page content.",
+  "components": ["sidebar", "breadcrumb"],
+  "dependencies": {}
+}

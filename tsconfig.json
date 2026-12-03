@@ -10,8 +10,15 @@
     "exactOptionalPropertyTypes": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
+    // Node runs the scripts as they are, so they import each other with the .ts extension.
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    // Blocks import the package by name, as in a consumer; in the repo it is the sources.
+    "paths": {
+      "@robzepdev/trama": ["./src/index.ts"],
+      "@robzepdev/trama/*": ["./src/*.ts"]
+    }
   },
-  "include": ["src", "scripts", ".storybook", "docs/storybook", "vitest.config.ts"]
+  "include": ["src", "blocks", "tests/fixtures/blocks", "scripts", ".storybook", "docs/storybook", "vitest.config.ts"]
 }

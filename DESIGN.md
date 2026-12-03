@@ -15,7 +15,7 @@ colors:
   brutalista-accent-foreground: "light-dark(oklch(0.15 0 0), oklch(0.98 0 0))"
   brutalista-destructive: "light-dark(oklch(0.55 0.22 28), oklch(0.68 0.2 28))"
   brutalista-destructive-foreground: "light-dark(oklch(1 0 0), oklch(0.15 0 0))"
-  brutalista-ring: "light-dark(oklch(0.55 0.22 28), oklch(0.9 0.17 100))"
+  brutalista-ring: "light-dark(oklch(0.5 0.2 260), oklch(0.9 0.17 100))"
   neon-background: "light-dark(oklch(0.97 0.012 300), oklch(0.15 0.035 285))"
   neon-foreground: "light-dark(oklch(0.22 0.05 285), oklch(0.95 0.02 285))"
   neon-card: "light-dark(oklch(1 0 0), oklch(0.19 0.04 285))"
@@ -202,6 +202,3 @@ Riferimenti visivi dal prototipo; nomi, parti e varianti seguono shadcn (Base UI
 - **Don't** togliere l'outline dagli input per "pulizia" visiva: serve un segnale di focus (WCAG 2.4.7).
 - **Don't** mettere ombre sfocate nel Brutalista o ombre nere fisse nel Neon.
 - **Don't** aggiungere un tema che somiglia all'estetica shadcn/SaaS o a un tema esistente.
-
-### Aperto
-- Nel Brutalista chiaro `--ui-ring` è rosso come `--ui-destructive`: il focus si confonde con l'errore. Si decide nel ticket del tema Brutalista, con il test di contrasto 3:1.

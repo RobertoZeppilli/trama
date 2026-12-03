@@ -1,5 +1,29 @@
 # Trama
 
+## Subpaths
+
+Most components come from `@robzepdev/trama`. The ones built on an external library have their own import path, and the library is an optional peer dependency: you install it only if you import that path.
+
+| Import path | Components | Peer dependency |
+| --- | --- | --- |
+| `@robzepdev/trama/calendar` | `Calendar`, `CalendarDayButton` | `react-day-picker@^10` |
+| `@robzepdev/trama/chart` | `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent` | `recharts@^3` |
+| `@robzepdev/trama/carousel` | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` | `embla-carousel-react@^8` |
+| `@robzepdev/trama/resizable` | `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` | `react-resizable-panels@^4` |
+| `@robzepdev/trama/message-scroller` | `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton` | `@shadcn/react@^0.3` |
+| `@robzepdev/trama/questionnaire` | `Questionnaire` and its `Questionnaire*` parts | `@shadcn/react@^0.3` |
+| `@robzepdev/trama/code-block` | `CodeBlock` and its `CodeBlock*` parts | `shiki@^4` |
+
+Install only the library of the path you import, for example:
+
+```sh
+pnpm add react-day-picker@^10
+```
+
+```tsx
+import { Calendar } from "@robzepdev/trama/calendar";
+```
+
 ## Using trama with an AI agent
 
 Paste this block into the `AGENTS.md` (or `CLAUDE.md`) of the project that installs `@robzepdev/trama`. The last line makes the agent load the docs shipped in the package, so they always match the installed version.
@@ -25,7 +49,20 @@ Docs for each component, with props, values and examples:
 
 <!-- trama:agents:end -->
 
-The version in the markers and in the heading is bumped by hand when `package.json` changes version; `pnpm test` fails when they differ.
+`version-packages` updates the version in the markers and in the heading; `pnpm test` fails when they differ from `package.json`.
+
+## Stability
+
+From 1.0.0 a major release happens only for an incompatible change: one that can break your project when you update without touching your code. That means removing or renaming a prop, a `variant` or `size` value, a part, a `data-slot` attribute, a token of the token contract or an import path. The promise also covers:
+
+- `cn` and the `Responsive` type;
+- the subpath import paths, and which path each component comes from;
+- the CLI commands and flags;
+- the format of `block.json`.
+
+It does not cover the content of the Blocks, which you copy and own, or a visual change inside an existing theme.
+
+A deprecated API is marked `@deprecated` in a minor release and keeps working until the next major, which removes it.
 
 ## For maintainers
 

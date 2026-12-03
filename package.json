@@ -9,10 +9,41 @@
   "sideEffects": [
     "**/*.css"
   ],
+  "bin": {
+    "trama": "./dist/cli.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
+    },
+    "./calendar": {
+      "types": "./dist/calendar.d.mts",
+      "default": "./dist/calendar.mjs"
+    },
+    "./chart": {
+      "types": "./dist/chart.d.mts",
+      "default": "./dist/chart.mjs"
+    },
+    "./carousel": {
+      "types": "./dist/carousel.d.mts",
+      "default": "./dist/carousel.mjs"
+    },
+    "./resizable": {
+      "types": "./dist/resizable.d.mts",
+      "default": "./dist/resizable.mjs"
+    },
+    "./message-scroller": {
+      "types": "./dist/message-scroller.d.mts",
+      "default": "./dist/message-scroller.mjs"
+    },
+    "./questionnaire": {
+      "types": "./dist/questionnaire.d.mts",
+      "default": "./dist/questionnaire.mjs"
+    },
+    "./code-block": {
+      "types": "./dist/code-block.d.mts",
+      "default": "./dist/code-block.mjs"
     },
     "./styles.css": "./styles.css",
     "./themes/*.css": "./themes/*.css"
@@ -23,7 +54,14 @@
   },
   "files": [
     "CHANGELOG.md",
+    "blocks",
+    "!blocks/**/*.stories.tsx",
+    "!blocks/**/*.test.tsx",
     "dist",
+    "src/components",
+    "!src/components/**/*.stories.tsx",
+    "!src/components/**/*.test.tsx",
+    "!src/components/**/*.fixture.tsx",
     "styles.css",
     "themes"
   ],
@@ -31,20 +69,43 @@
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc",
     "build": "tsdown && node scripts/agent-docs.ts",
-    "build:docs": "node scripts/agent-docs.ts",
-    "build:storybook": "storybook build",
+    "build:storybook": "storybook build && node scripts/llms-txt.ts",
     "prepack": "pnpm build",
     "changeset": "changeset",
     "release": "node scripts/release.ts",
     "version-packages": "changeset version && node scripts/agents-block.ts",
-    "lint:workflows": "actionlint",
-    "pack:check": "pnpm pack --dry-run",
     "build:example": "pnpm build && pnpm --filter trama-example-next build"
   },
   "peerDependencies": {
+    "@shadcn/react": "^0.3",
+    "embla-carousel-react": "^8",
     "react": "^19",
+    "react-day-picker": "^10",
     "react-dom": "^19",
+    "react-resizable-panels": "^4",
+    "recharts": "^3",
+    "shiki": "^4",
     "tailwindcss": "^4"
+  },
+  "peerDependenciesMeta": {
+    "@shadcn/react": {
+      "optional": true
+    },
+    "embla-carousel-react": {
+      "optional": true
+    },
+    "react-day-picker": {
+      "optional": true
+    },
+    "react-resizable-panels": {
+      "optional": true
+    },
+    "recharts": {
+      "optional": true
+    },
+    "shiki": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -54,21 +115,28 @@
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
     "@kjanat/actionlint": "^1.17.1",
+    "@shadcn/react": "~0.3.1",
     "@storybook/addon-a11y": "^10.6.8",
     "@storybook/addon-docs": "10.6.8",
     "@storybook/addon-themes": "^10.6.8",
     "@storybook/addon-vitest": "^10.6.8",
     "@storybook/react-vite": "^10.6.8",
     "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-table": "^9.3.1",
     "@types/react": "^19.3.0",
     "@vitest/browser-playwright": "^5.1.1",
+    "embla-carousel-react": "^8.6.0",
     "playwright": "^1.65.1",
     "react": "^19.3.1",
+    "react-day-picker": "^10.0.2",
     "react-dom": "^19.3.1",
+    "react-resizable-panels": "^4.27.0",
+    "recharts": "^3.11.3",
+    "shiki": "^4.6.0",
     "storybook": "^10.6.8",
     "tailwindcss": "^4.3.5",
     "tsdown": "^0.23.7",
-    "typescript": "^7.0.2",
+    "typescript": "~7.0",
     "vitest": "^5.1.1"
   }
 }

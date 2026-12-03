@@ -33,23 +33,25 @@ export interface ButtonProps extends ButtonPrimitive.Props {
   size?: keyof typeof sizes;
 }
 
+// Shared with the parts that look like a button but are not one, such as `PaginationLink`.
+export function buttonClasses(variant: keyof typeof variants, size: keyof typeof sizes) {
+  return cn(
+    "inline-flex shrink-0 items-center justify-center rounded-md text-sm font-medium whitespace-nowrap select-none",
+    // outline-hidden/none set outline-style: none, so focus-visible must set it back to solid
+    "outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "disabled:pointer-events-none disabled:opacity-50",
+    variants[variant],
+    sizes[size],
+  );
+}
+
 /** Button with the shadcn/ui API on top of Base UI. Polymorphism goes through `render`, not `asChild` or `as`. */
 export function Button({ className, variant = "default", size = "default", ...props }: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
       {...props}
-      className={(state) =>
-        cn(
-          "inline-flex shrink-0 items-center justify-center rounded-md text-sm font-medium whitespace-nowrap select-none",
-          // outline-hidden/none set outline-style: none, so focus-visible must set it back to solid
-          "outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          "disabled:pointer-events-none disabled:opacity-50",
-          variants[variant],
-          sizes[size],
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={(state) => cn(buttonClasses(variant, size), typeof className === "function" ? className(state) : className)}
     />
   );
 }
