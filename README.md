@@ -28,10 +28,10 @@ import { Calendar } from "@robzepdev/trama/calendar";
 
 Paste this block into the `AGENTS.md` (or `CLAUDE.md`) of the project that installs `@robzepdev/trama`. The last line makes the agent load the docs shipped in the package, so they always match the installed version.
 
-<!-- trama:agents:start v0.4.1 -->
+<!-- trama:agents:start v1.0.0 -->
 
 ````md
-## trama (v0.4.1)
+## trama (v1.0.0)
 
 UI components on Base UI with the shadcn/ui API, styled through Tailwind v4 theme tokens.
 
