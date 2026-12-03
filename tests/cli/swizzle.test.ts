@@ -82,7 +82,7 @@ describe("trama swizzle", () => {
   it("fails on an unknown component with the closest names, and writes nothing", () => {
     const dir = consumer();
     // overlay is an internal helper, not a component.
-    for (const [name, closest] of [["stak", "stack"], ["overlay", "[a-z-]+"], ["../lib/cn", "[a-z-]+"]] as const) {
+    for (const [name, closest] of [["stak", "stack"], ["overlay", "[a-z-]+"], ["story-widths", "[a-z-]+"],["../lib/cn", "[a-z-]+"]] as const) {
       const result = swizzle(dir, name);
       expect(result.status).not.toBe(0);
       expect(result.stderr).toMatch(new RegExp(`Unknown component "[^"]+"\\. Did you mean: .*\\b${closest}\\b`));

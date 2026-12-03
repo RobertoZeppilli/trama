@@ -55,6 +55,10 @@
   "files": [
     "CHANGELOG.md",
     "dist",
+    "src/components",
+    "!src/components/**/*.stories.tsx",
+    "!src/components/**/*.test.tsx",
+    "!src/components/**/*.fixture.tsx",
     "styles.css",
     "themes"
   ],

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Split } from "./split";
-import { box, Widths } from "./story-widths";
+import { box, Widths } from "./story-widths.fixture";
 
 const meta = { title: "Split", component: Split } satisfies Meta<typeof Split>;
 
