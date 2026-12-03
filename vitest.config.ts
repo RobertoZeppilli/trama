@@ -6,6 +6,7 @@ import { defineConfig } from "vitest/config";
 // Pre-bundled up front: discovered mid-run, an optional peer makes Vite reload and fail the tests.
 const peers = [
   "react-day-picker",
+  "@tanstack/react-table",
   "recharts",
   "embla-carousel-react",
   "react-resizable-panels",

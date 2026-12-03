@@ -1,0 +1,5 @@
+{
+  "description": "Date picker content without a shell: a button that opens a calendar in a popover.",
+  "components": ["popover", "calendar", "button"],
+  "dependencies": { "react-day-picker": "^10" }
+}
