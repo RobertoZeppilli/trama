@@ -32,6 +32,18 @@ A component that needs an external library is imported from its own subpath, nev
 
 When `className` and the props are not enough, `pnpm exec trama swizzle <component>` copies the source into `components/trama/` (under `src/` if present). The copy belongs to your project: import the component from it, and know that package updates no longer reach it.
 
+## Blocks
+
+A Block is a composition of components for a page section or a whole page. `pnpm exec trama add <block>` copies it into `components/blocks/<block>/` (under `src/` if present, or `<dir>/<block>/` with `--path <dir>`). The copy belongs to your project. `add` installs nothing: it prints the command for the external dependencies, with the package manager of your lockfile (`npm` without one). It never overwrites a file without `--force`, and `--dry-run` writes nothing.
+
+Every Block has a `block.json`, which `add` does not copy. All three keys are required and no other key is allowed; it does not list other Blocks.
+
+| Key | Value |
+| --- | --- |
+| `description` | Non-empty string: what the Block is for. |
+| `components` | Array of the trama components it uses, named as their files (`"button"`, `"input-otp"`). |
+| `dependencies` | Object of external packages and version ranges, `{}` if none: `{ "react-day-picker": "^10" }`. |
+
 ## Layout recipes
 
 `Stack`, `Grid`, `Switcher` and `Split` are components. For the rest, compose them with Tailwind utilities on the design tokens:

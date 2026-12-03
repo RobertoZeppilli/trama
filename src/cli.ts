@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { existsSync, globSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { copyFileSync, existsSync, globSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 const PACKAGE = "@robzepdev/trama";
@@ -13,11 +14,13 @@ Commands:
   init           Import the trama CSS and a theme, and point your agent file to the docs
   docs [name]    List the components and Blocks, or print the docs page of one
   swizzle <name> Copy the source of a component into your project, which then owns it
+  add <block>    Copy a Block into your project and print how to install its dependencies
 
 Options:
   --json          Print docs as JSON
   --theme <name>  Theme imported by init (default: ${DEFAULT_THEME})
-  --path <dir>    Folder swizzle writes to (default: components/trama, under src/ if present)
+  --path <dir>    Folder swizzle writes to (default: components/trama) and add creates the
+                  Block folder in (default: components/blocks), both under src/ if present
   --cwd <dir>     Project to work on (default: the current directory)
   --dry-run       Print what would be written, write nothing
   --force         Overwrite existing files (init only adds lines, so it never needs it)
@@ -191,6 +194,59 @@ function swizzle(name: string, cwd: string, folder: string | undefined, force: b
   if (packages.length) console.log(`\nThe file imports these packages. Add the ones your project does not list:\n  ${packages.join(" ")}`);
 }
 
+const LOCKFILES = [
+  ["pnpm-lock.yaml", "pnpm add"],
+  ["package-lock.json", "npm install"],
+  ["yarn.lock", "yarn add"],
+  ["bun.lock", "bun add"],
+  ["bun.lockb", "bun add"],
+] as const;
+
+// A workspace keeps its lockfile at the root, so the search climbs up to the repository root.
+function installCommand(dir: string): string {
+  const found = LOCKFILES.find(([file]) => existsSync(join(dir, file)));
+  if (found) return found[1];
+  const parent = dirname(dir);
+  return parent === dir || existsSync(join(dir, ".git")) ? "npm install" : installCommand(parent);
+}
+
+function add(name: string, cwd: string, folder: string | undefined, force: boolean, dryRun: boolean): void {
+  // Same relative path from src/cli.ts and from dist/cli.mjs.
+  const blocks = new URL("../blocks/", import.meta.url);
+  const available = existsSync(blocks)
+    ? readdirSync(blocks, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name)
+        .sort()
+    : [];
+  const block = available.find((candidate) => key(candidate) === key(name));
+  if (!block) throw new CliError(available.length ? `Unknown block "${name}". Did you mean: ${closest(name, available)}?\nRun trama docs to list them all.` : `Unknown block "${name}". This version of ${PACKAGE} has no Blocks.`);
+  if (!existsSync(cwd)) throw new CliError(`The folder ${cwd} does not exist.`);
+  const source = fileURLToPath(new URL(`${block}/`, blocks));
+  const target = resolve(cwd, folder ?? join(existsSync(join(cwd, "src")) ? "src" : "", "components", "blocks"), block);
+  const files = readdirSync(source, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(source, join(entry.parentPath, entry.name)))
+    .filter((file) => file !== "block.json" && !/\.stories\.[a-z]+$/.test(file))
+    .sort();
+  // Checked before the first write, so a failure leaves the project untouched.
+  const present = files.map((file) => join(target, file)).filter((path) => existsSync(path));
+  if (!force && present.length) throw new CliError(`Already present:\n  ${present.join("\n  ")}\nUse --force to overwrite.`);
+
+  for (const file of files) {
+    const path = join(target, file);
+    if (!dryRun) {
+      mkdirSync(dirname(path), { recursive: true });
+      copyFileSync(join(source, file), path);
+    }
+    console.log(`${dryRun ? "Would write" : "Wrote"} ${path}`);
+  }
+  const { dependencies }: { dependencies: Record<string, string> } = JSON.parse(readFileSync(join(source, "block.json"), "utf8"));
+  // A range such as ">=1 <2" has to reach the package manager as one argument.
+  const packages = Object.entries(dependencies).map(([dependency, range]) => (/[\s<>|*]/.test(range) ? `"${dependency}@${range}"` : `${dependency}@${range}`));
+  if (packages.length) console.log(`\nInstall the dependencies of the block:\n  ${installCommand(resolve(cwd))} ${packages.join(" ")}`);
+}
+
 function main(args: string[]): void {
   const { values, positionals } = parseArgs({
     args,
@@ -210,6 +266,7 @@ function main(args: string[]): void {
   if (values.help || command === undefined) return console.log(HELP);
   if (command === "docs" && rest.length <= 1) return docs(rest[0], values.json ?? false);
   if (command === "swizzle" && rest.length === 1) return swizzle(rest[0]!, values.cwd ?? process.cwd(), values.path, values.force ?? false, values["dry-run"] ?? false);
+  if (command === "add" && rest.length === 1) return add(rest[0]!, values.cwd ?? process.cwd(), values.path, values.force ?? false, values["dry-run"] ?? false);
   if (command !== "init" || rest.length)throw new CliError(`Unknown command "${positionals.join(" ")}".\n\n${HELP}`);
   init(values.cwd ?? process.cwd(), values.theme, values["dry-run"] ?? false);
 }
