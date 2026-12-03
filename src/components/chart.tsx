@@ -212,7 +212,13 @@ export interface ChartLegendProps
  */
 export const ChartLegend = Legend;
 
-export interface ChartLegendContentProps extends Omit<ComponentProps<"div">, "content"> {
+export interface ChartLegendContentProps extends Omit<ComponentProps<"div">, "content" | "onClick" | "onMouseEnter" | "onMouseLeave"> {
+  /** Called when an item of the legend is clicked, with its series. Set by `ChartLegend`. */
+  onClick?: LegendProps["onClick"] | undefined;
+  /** Called when the pointer enters an item of the legend, with its series. Set by `ChartLegend`. */
+  onMouseEnter?: LegendProps["onMouseEnter"] | undefined;
+  /** Called when the pointer leaves an item of the legend, with its series. Set by `ChartLegend`. */
+  onMouseLeave?: LegendProps["onMouseLeave"] | undefined;
   /** The series of the chart. Set by `ChartLegend`. */
   payload?: ReadonlyArray<LegendPayload> | undefined;
   /** Side of the chart the legend is on, which decides where its space goes. Set by `ChartLegend`. @default "bottom" */
@@ -224,24 +230,30 @@ export interface ChartLegendContentProps extends Omit<ComponentProps<"div">, "co
 }
 
 /** Legend of `ChartLegend`, with the labels and icons of the `ChartConfig`. */
-export function ChartLegendContent({ payload, verticalAlign = "bottom", hideIcon = false, nameKey, className, ref, ...props }: ChartLegendContentProps) {
+export function ChartLegendContent({ payload, verticalAlign = "bottom", hideIcon = false, nameKey, onClick, onMouseEnter, onMouseLeave, className, ref, ...props }: ChartLegendContentProps) {
   const config = useChartConfig();
   if (!payload?.length) return null;
 
   return (
     <div data-slot="chart-legend-content" {...domProps(props)} ref={ref} className={cn("flex flex-wrap items-center justify-center gap-4 text-foreground", verticalAlign === "top" ? "pb-3" : "pt-3", className)}>
-      {payload
-        .filter((item) => item.type !== "none")
-        .map((item, index) => {
-          const entry = configOf(config, item, String(nameKey ?? item.dataKey ?? "value"));
-          const Icon = hideIcon ? undefined : entry?.icon;
-          return (
-            <div key={index} className="flex items-center gap-1.5 [&>svg]:size-3 [&>svg]:text-muted-foreground">
-              {Icon ? <Icon /> : <div className="size-2 shrink-0 rounded-xs" style={{ backgroundColor: item.color }} />}
-              {entry?.label}
-            </div>
-          );
-        })}
+      {payload.map((item, index) => {
+        // Skipped here and not filtered out, so that the handlers get the same index as in recharts' own legend.
+        if (item.type === "none") return null;
+        const entry = configOf(config, item, String(nameKey ?? item.dataKey ?? "value"));
+        const Icon = hideIcon ? undefined : entry?.icon;
+        return (
+          <div
+            key={index}
+            className="flex items-center gap-1.5 [&>svg]:size-3 [&>svg]:text-muted-foreground"
+            onClick={(event) => onClick?.(item, index, event)}
+            onMouseEnter={(event) => onMouseEnter?.(item, index, event)}
+            onMouseLeave={(event) => onMouseLeave?.(item, index, event)}
+          >
+            {Icon ? <Icon /> : <div className="size-2 shrink-0 rounded-xs" style={{ backgroundColor: item.color }} />}
+            {entry?.label}
+          </div>
+        );
+      })}
     </div>
   );
 }
