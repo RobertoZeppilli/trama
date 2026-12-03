@@ -38,4 +38,20 @@ describe("trama add, shipped Blocks", () => {
     expect(imports.filter((specifier) => !/^@robzepdev\/trama(\/|$)/.test(specifier))).toEqual([]);
     expect(result.stdout).not.toContain("Install the dependencies");
   });
+
+  it("copies dashboard and prints recharts with the range of the Chart peer", () => {
+    const dir = consumer();
+    const result = spawnSync(process.execPath, [resolve("src/cli.ts"), "add", "dashboard", "--cwd", dir], { encoding: "utf8", timeout: 30_000 });
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(0);
+    expect(files(dir)).toEqual(["components/blocks/dashboard/dashboard.tsx"]);
+    const copy = readFileSync(join(dir, "components/blocks/dashboard/dashboard.tsx"), "utf8");
+    expect(copy).toBe(readFileSync(resolve("blocks/dashboard/dashboard.tsx"), "utf8"));
+    // No other Block: only the package, its subpaths and the declared recharts.
+    const imports = [...copy.matchAll(/\b(?:from|import)\s*\(?\s*"([^"]+)"/g)].map((match) => match[1]!);
+    expect(imports).toContain("@robzepdev/trama/chart");
+    expect(imports.filter((specifier) => !/^(@robzepdev\/trama(\/.*)?|recharts)$/.test(specifier))).toEqual([]);
+    const { peerDependencies } = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
+    expect(result.stdout).toContain(`npm install recharts@${peerDependencies.recharts}`);
+  });
 });
