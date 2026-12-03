@@ -248,5 +248,11 @@ export const Styled: Story = {
     await waitFor(() => expect(slot(canvasElement, "message-scroller-button")).toHaveAttribute("data-active", "true"));
     await expect(getComputedStyle(slot(canvasElement, "message-scroller-button")).bottom).toBe("32px");
     await expect(slot(canvasElement, "message-scroller-button").tagName).toBe("A");
+    // The button moves as the theme says: not at all in a theme without motion.
+    const probe = document.createElement("div");
+    probe.style.transitionDuration = "var(--ui-duration)";
+    canvasElement.append(probe);
+    await expect(getComputedStyle(slot(canvasElement, "message-scroller-button")).transitionDuration).toBe(getComputedStyle(probe).transitionDuration);
+    probe.remove();
   },
 };
