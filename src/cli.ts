@@ -10,9 +10,11 @@ const DEFAULT_THEME = "brutalista";
 const HELP = `Usage: trama <command> [options]
 
 Commands:
-  init    Import the trama CSS and a theme, and point your agent file to the docs
+  init           Import the trama CSS and a theme, and point your agent file to the docs
+  docs [name]    List the components and Blocks, or print the docs page of one
 
 Options:
+  --json          Print docs as JSON
   --theme <name>  Theme imported by init (default: ${DEFAULT_THEME})
   --cwd <dir>     Project to work on (default: the current directory)
   --dry-run       Print what would be written, write nothing
@@ -95,6 +97,58 @@ function init(cwd: string, requested: string | undefined, dryRun: boolean): void
   console.log(`\nSet the theme and, to force light or dark, the scheme on your <html> element (init does not edit your layout):\n  <html data-theme="${stylesheet.theme}" data-scheme="dark">\ndata-scheme is "light" or "dark"; leave it out to follow the system.`);
 }
 
+// Same relative path from src/cli.ts and from dist/cli.mjs. Component pages sit in dist/docs, Block pages in dist/docs/blocks.
+function docsEntries() {
+  return (["component", "block"] as const).flatMap((type) => {
+    const dir = new URL(`../dist/docs/${type === "block" ? "blocks/" : ""}`, import.meta.url);
+    // A package without Blocks has no blocks folder; a missing dist/docs is an error.
+    if (type === "block" && !existsSync(dir)) return [];
+    return readdirSync(dir)
+      .filter((file) => file.endsWith(".md") && file !== "index.md")
+      .sort()
+      .map((file) => {
+        const content = readFileSync(new URL(file, dir), "utf8");
+        // The page title is the exported name: `# InputOTP`.
+        return { name: content.split("\n", 1)[0]!.replace(/^#\s*/, "").trim(), type, content };
+      });
+  });
+}
+
+// `input-otp`, `InputOTP` and `inputotp` are the same name.
+const key = (name: string) => name.toLowerCase().replaceAll("-", "");
+const slug = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/([A-Z])([A-Z][a-z])/g, "$1-$2").toLowerCase();
+
+// Levenshtein distance, one row at a time.
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next.push(Math.min(row[j]! + 1, next[j - 1]! + 1, row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1)));
+    row = next;
+  }
+  return row[b.length]!;
+}
+
+function docs(name: string | undefined, json: boolean): void {
+  const entries = docsEntries();
+  if (name === undefined) {
+    if (json) return console.log(JSON.stringify(entries, null, 2));
+    const names = (type: "component" | "block") => entries.filter((entry) => entry.type === type).map((entry) => `  ${entry.name}`);
+    const blocks = names("block");
+    return console.log(["Components:", ...names("component"), "", "Blocks:", ...(blocks.length ? blocks : ["  none"]), "", "Read a page with: trama docs <name>"].join("\n"));
+  }
+  const entry = entries.find((e) => key(e.name) === key(name));
+  if (!entry) {
+    const closest = entries
+      .map((e) => ({ name: slug(e.name), distance: distance(key(name), key(e.name)) }))
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, 3);
+    throw new CliError(`Unknown component or block "${name}". Did you mean: ${closest.map((c) => c.name).join(", ")}?\nRun trama docs to list them all.`);
+  }
+  // The page goes out byte for byte, without the newline console.log would add.
+  process.stdout.write(json ? `${JSON.stringify(entry, null, 2)}\n` : entry.content);
+}
+
 function main(args: string[]): void {
   const { values, positionals } = parseArgs({
     args,
@@ -105,11 +159,13 @@ function main(args: string[]): void {
       "dry-run": { type: "boolean" },
       // Shared by the commands that write; init has no file to overwrite.
       force: { type: "boolean" },
+      json: { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
   });
   const [command, ...rest] = positionals;
   if (values.help || command === undefined) return console.log(HELP);
+  if (command === "docs" && rest.length <= 1) return docs(rest[0], values.json ?? false);
   if (command !== "init" || rest.length) throw new CliError(`Unknown command "${positionals.join(" ")}".\n\n${HELP}`);
   init(values.cwd ?? process.cwd(), values.theme, values["dry-run"] ?? false);
 }
