@@ -56,10 +56,16 @@ describe("agent docs", () => {
     }
   });
 
-  it("documents every Carousel and Resizable component on its subpath, with its peer and no undocumented prop", () => {
+  it("documents every Carousel, Resizable, MessageScroller and Questionnaire component on its subpath, with its peer and no undocumented prop", () => {
     const subpaths = [
       { subpath: "carousel", peer: "embla-carousel-react@^8", names: ["Carousel", "CarouselContent", "CarouselItem", "CarouselPrevious", "CarouselNext"] },
       { subpath: "resizable", peer: "react-resizable-panels@^4", names: ["ResizablePanelGroup", "ResizablePanel", "ResizableHandle"] },
+      { subpath: "message-scroller", peer: "@shadcn/react@^0.3", names: ["MessageScroller", "MessageScrollerProvider", "MessageScrollerViewport", "MessageScrollerContent", "MessageScrollerItem", "MessageScrollerButton"] },
+      {
+        subpath: "questionnaire",
+        peer: "@shadcn/react@^0.3",
+        names: ["Questionnaire", "QuestionnaireProgress", "QuestionnaireItem", "QuestionnaireTitle", "QuestionnaireDescription", "QuestionnaireChoices", "QuestionnaireChoice", "QuestionnaireChoiceDescription", "QuestionnaireInput", "QuestionnaireError", "QuestionnaireActions", "QuestionnairePrevious", "QuestionnaireSkip", "QuestionnaireNext", "QuestionnaireSubmit"],
+      },
     ];
     for (const { subpath, peer, names } of subpaths) {
       for (const name of names) {

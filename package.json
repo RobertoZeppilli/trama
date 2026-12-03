@@ -30,6 +30,14 @@
       "types": "./dist/resizable.d.mts",
       "default": "./dist/resizable.mjs"
     },
+    "./message-scroller": {
+      "types": "./dist/message-scroller.d.mts",
+      "default": "./dist/message-scroller.mjs"
+    },
+    "./questionnaire": {
+      "types": "./dist/questionnaire.d.mts",
+      "default": "./dist/questionnaire.mjs"
+    },
     "./styles.css": "./styles.css",
     "./themes/*.css": "./themes/*.css"
   },
@@ -55,6 +63,7 @@
     "build:example": "pnpm build && pnpm --filter trama-example-next build"
   },
   "peerDependencies": {
+    "@shadcn/react": "^0.3",
     "embla-carousel-react": "^8",
     "react": "^19",
     "react-day-picker": "^10",
@@ -64,6 +73,9 @@
     "tailwindcss": "^4"
   },
   "peerDependenciesMeta": {
+    "@shadcn/react": {
+      "optional": true
+    },
     "embla-carousel-react": {
       "optional": true
     },
@@ -85,6 +97,7 @@
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
     "@kjanat/actionlint": "^1.17.1",
+    "@shadcn/react": "~0.3.1",
     "@storybook/addon-a11y": "^10.6.8",
     "@storybook/addon-docs": "10.6.8",
     "@storybook/addon-themes": "^10.6.8",
