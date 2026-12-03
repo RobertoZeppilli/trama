@@ -55,6 +55,19 @@ Every Block has a `block.json`, which `add` does not copy. All three keys are re
 - Frame (fixed aspect ratio): `<div className="aspect-video overflow-hidden"><img className="size-full object-cover" /></div>`.
 - There is no `Box`: use a `div` with `className` on the tokens (`p-4`, `border-ui border-border`, `bg-muted`).
 
+## Stability
+
+From 1.0.0 a major release happens only for an incompatible change: one that can break your project when you update without touching your code. That means removing or renaming a prop, a `variant` or `size` value, a part, a `data-slot` attribute, a token of the token contract or an import path. The promise also covers:
+
+- `cn` and the `Responsive` type;
+- the subpath import paths, and which path each component comes from;
+- the CLI commands and flags;
+- the format of `block.json`.
+
+It does not cover the content of the Blocks, which you copy and own, or a visual change inside an existing theme.
+
+A deprecated API is marked `@deprecated` in a minor release and keeps working until the next major, which removes it.
+
 ## Self-check
 
 Before you finish: `grep -rE "\basChild\b|\bdark:[a-z[!-]" src` finds nothing in the code that uses trama (it matches `dark:` classes and the `asChild` prop, not a `dark` key in an object), and every `variant`/`size` you wrote appears on the component's page.
