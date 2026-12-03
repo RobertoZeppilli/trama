@@ -1,0 +1,5 @@
+{
+  "description": "App page shell: an inset sidebar around framed content, with a header holding its trigger and a breadcrumb.",
+  "components": ["sidebar", "breadcrumb"],
+  "dependencies": {}
+}
