@@ -23,10 +23,11 @@ export const Default: Story = {};
 
 export const Styles: Story = {
   play: async ({ canvasElement }) => {
-    const main = within(canvasElement).getByRole("main");
-    const canvas = within(main);
+    // The Block's own article: the shell around it has lists too.
+    const article = within(canvasElement).getByRole("article");
+    const canvas = within(article);
     const headings = [1, 2, 3].map((level) => canvas.getAllByRole("heading", { level })[0]!);
-    const paragraph = main.querySelector("p")!;
+    const paragraph = article.querySelector("p")!;
     const sizes = [...headings, paragraph].map((element) => parseFloat(getComputedStyle(element).fontSize));
     // Each level is larger than the next one, down to the running text.
     await expect(sizes).toEqual([...new Set(sizes)].sort((a, b) => b - a));

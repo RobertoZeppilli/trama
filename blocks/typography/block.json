@@ -1,0 +1,5 @@
+{
+  "description": "Typography content without a shell: headings, paragraphs, lists and a quote.",
+  "components": ["text"],
+  "dependencies": {}
+}

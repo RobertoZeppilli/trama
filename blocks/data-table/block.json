@@ -1,0 +1,5 @@
+{
+  "description": "Data table content without a shell: sortable columns, a filter by email and pagination.",
+  "components": ["table", "input", "button"],
+  "dependencies": { "@tanstack/react-table": "^9" }
+}
