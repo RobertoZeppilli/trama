@@ -12,6 +12,7 @@ Most components come from `@robzepdev/trama`. The ones built on an external libr
 | `@robzepdev/trama/resizable` | `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` | `react-resizable-panels@^4` |
 | `@robzepdev/trama/message-scroller` | `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton` | `@shadcn/react@^0.3` |
 | `@robzepdev/trama/questionnaire` | `Questionnaire` and its `Questionnaire*` parts | `@shadcn/react@^0.3` |
+| `@robzepdev/trama/code-block` | `CodeBlock` and its `CodeBlock*` parts | `shiki@^4` |
 
 Install only the library of the path you import, for example:
 

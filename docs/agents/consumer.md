@@ -26,6 +26,7 @@ A component that needs an external library is imported from its own subpath, nev
 | `import { ResizablePanelGroup } from "@robzepdev/trama/resizable"` | `pnpm add react-resizable-panels@^4` |
 | `import { MessageScroller } from "@robzepdev/trama/message-scroller"` | `pnpm add @shadcn/react@^0.3` |
 | `import { Questionnaire } from "@robzepdev/trama/questionnaire"` | `pnpm add @shadcn/react@^0.3` |
+| `import { CodeBlock } from "@robzepdev/trama/code-block"` | `pnpm add shiki@^4` |
 
 ## Layout recipes
 

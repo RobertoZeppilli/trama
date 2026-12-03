@@ -77,6 +77,16 @@ describe("agent docs", () => {
     }
   });
 
+  it("documents every CodeBlock component on its subpath, with its peer and no undocumented prop", () => {
+    for (const name of ["CodeBlock", "CodeBlockHeader", "CodeBlockTitle", "CodeBlockActions", "CodeBlockCopyButton", "CodeBlockContent", "CodeBlockLine", "CodeBlockFooter"]) {
+      const page = read(`docs/${pageName(name)}.md`);
+      expect(page).toContain(`import { ${name} } from "@robzepdev/trama/code-block";`);
+      expect(page).toContain("pnpm add shiki@^4");
+      expect(page, name).not.toContain("No description.");
+    }
+    expect(readFileSync(join(root, "src/index.ts"), "utf8")).not.toContain("code-block");
+  });
+
   it("names the pages of acronym components word by word", () => {
     expect(["InputOTP", "InputOTPSlot", "ScrollArea"].map(pageName)).toEqual(["input-otp", "input-otp-slot", "scroll-area"]);
   });
