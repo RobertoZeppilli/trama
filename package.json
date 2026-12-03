@@ -9,6 +9,9 @@
   "sideEffects": [
     "**/*.css"
   ],
+  "bin": {
+    "trama": "./dist/cli.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
