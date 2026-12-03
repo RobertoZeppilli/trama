@@ -1,0 +1,5 @@
+{
+  "description": "Chat content without a shell: a scrolling conversation with an attached file and a message field.",
+  "components": ["message-scroller", "message", "bubble", "attachment", "input-group"],
+  "dependencies": { "@shadcn/react": "^0.3" }
+}
