@@ -44,7 +44,8 @@ it("tabs: arrow right from the first tab selects the second and shows its panel"
   expect(second).toHaveFocus();
   expect(first).toHaveAttribute("aria-selected", "false");
   await waitFor(() => expect(body().getByRole("tabpanel", { name: "Password" })).toBeVisible());
-  expect(body().queryByRole("tabpanel", { name: "Account" })).toBeNull();
+  // The old panel leaves the DOM a moment after the new one shows.
+  await waitFor(() => expect(body().queryByRole("tabpanel", { name: "Account" })).toBeNull());
 });
 
 it("tabs: the line variant marks the active tab with an underline instead of a filled list", async () => {

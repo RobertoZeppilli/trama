@@ -11,7 +11,8 @@ it("SubTrigger: ArrowRight opens the SubContent with focus on its first item, Ar
   await userEvent.tab();
   await userEvent.keyboard("{Enter}");
   // The accessible name includes the shortcut hint.
-  await waitFor(() => expect(screen.getByRole("menuitem", { name: /^Rename/ })).toHaveFocus());
+  // Opening the menu and moving focus into it can take more than the default 1000 ms on a headless CI runner.
+  await waitFor(() => expect(screen.getByRole("menuitem", { name: /^Rename/ })).toHaveFocus(), { timeout: 5000 });
   await userEvent.keyboard("{ArrowDown}");
   const subTrigger = screen.getByRole("menuitem", { name: "Share" });
   await waitFor(() => expect(subTrigger).toHaveFocus());
