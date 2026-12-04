@@ -88,10 +88,10 @@ function storyExamples(storySource: string): string[] {
     .map((block) => block.trim());
 }
 
-// `toast` is a function, not a component, so it has no generated page: the index documents it.
+// `toast` is a function, not a component, so it has no generated page: the index and the ToastProvider page, which llms.txt links, document it.
 const TOAST_SECTION = `## toast()
 
-\`toast(options): string\` shows a toast from anywhere, also outside React, and returns its id. \`options\` accepts \`title\`, \`description\`, \`type\` and \`timeout\` (milliseconds, \`0\` keeps it open). \`toast.close(id?)\` closes one toast, or all when called without an id. Mount \`ToastProvider\` once near the root first: [ToastProvider](./toast-provider.md).
+\`toast(options): string\` shows a toast from anywhere, also outside React, and returns its id. \`options\` accepts \`title\`, \`description\`, \`type\` and \`timeout\` (milliseconds, \`0\` keeps it open). \`toast.close(id?)\` closes one toast, or all when called without an id. Mount \`ToastProvider\` once near the root first.
 
 \`\`\`tsx
 import { toast } from "@robzepdev/trama";
@@ -212,7 +212,8 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
       const description = componentSymbol.getDocumentationComment(checker).trim();
       // A peer may be imported by one of its subpaths, such as `@shadcn/react/questionnaire`.
       const peers = optionalPeers.filter((peer) => source.includes(`from "${peer}"`) || source.includes(`from "${peer}/`)).map((peer) => `${peer}@${pkg.peerDependencies[peer]}`);
-      writeFileSync(join(outDir, "docs", `${pageName(name)}.md`), renderPage({ name, specifier, peers, description, props, domProps: own.length < all.length, examples }));
+      const page = renderPage({ name, specifier, peers, description, props, domProps: own.length < all.length, examples });
+      writeFileSync(join(outDir, "docs", `${pageName(name)}.md`), name === "ToastProvider" ? `${page}\n${TOAST_SECTION}` : page);
       const subpath = specifier === pkg.name ? "" : ` (\`${specifier}\`)`;
       index.push(`- [${name}](./${pageName(name)}.md)${subpath}: ${description.split(/(?<=\.)\s/)[0] ?? ""}`.trimEnd());
     }
