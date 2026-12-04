@@ -3,8 +3,11 @@ import { pathToFileURL } from "node:url";
 
 const isChangeset = (f: string) => /^\.changeset\/(?!README\.md$)[^/]+\.md$/.test(f);
 
+// Tests and stories are not published, so they need no release note.
+const isTestOrStory = (f: string) => /\.(test\.tsx?|stories\.tsx)$/.test(f);
+
 export function missingChangeset(files: string[]): boolean {
-  const touchesPackage = files.some((f) => f.startsWith("src/") || f.startsWith("themes/"));
+  const touchesPackage = files.some((f) => (f.startsWith("src/") || f.startsWith("themes/")) && !isTestOrStory(f));
   return touchesPackage && !files.some(isChangeset);
 }
 
