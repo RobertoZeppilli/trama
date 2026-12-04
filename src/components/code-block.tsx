@@ -39,18 +39,20 @@ const languages = new Map<string, LanguageInput>([
   ["yml", yaml],
 ]);
 
-// Colors of the contract only. Text uses `primary` and `muted-foreground`, and a mix of the two stays as readable as they are.
-const mixed = "color-mix(in oklab, var(--ui-primary) 50%, var(--ui-muted-foreground))";
+// Colors of the contract only. A theme may set the `--ui-code-*` component tokens; without them text uses `primary` and
+// `muted-foreground`, and a mix of the two stays as readable as they are.
+const keyword = "var(--ui-code-keyword, var(--ui-primary))";
+const string = "var(--ui-code-string, color-mix(in oklab, var(--ui-primary) 50%, var(--ui-muted-foreground)))";
 const theme = createCssVariablesTheme({
   variableDefaults: {
     foreground: "currentColor",
     background: "transparent",
-    "token-keyword": "var(--ui-primary)",
-    "token-link": "var(--ui-primary)",
-    "token-constant": mixed,
-    "token-string": mixed,
-    "token-string-expression": mixed,
-    "token-comment": "var(--ui-muted-foreground)",
+    "token-keyword": keyword,
+    "token-link": keyword,
+    "token-constant": string,
+    "token-string": string,
+    "token-string-expression": string,
+    "token-comment": "var(--ui-code-comment, var(--ui-muted-foreground))",
     "token-punctuation": "var(--ui-muted-foreground)",
     "token-parameter": "currentColor",
     "token-function": "currentColor",
@@ -131,7 +133,9 @@ export interface CodeBlockProps extends ComponentProps<"div"> {
  *
  * Differences from shadcn/ui:
  * - `language` is a prop of `CodeBlock`, so a string child is highlighted without calling `useHighlightedCode`;
- * - the colors of the code come from the tokens of the theme instead of the GitHub themes of `shiki`, with keywords in bold and comments in italic;
+ * - the colors of the code come from the tokens of the theme instead of the GitHub themes of `shiki`, with keywords in bold and comments in italic.
+ *   A theme may set the optional `--ui-code-keyword` (also links), `--ui-code-string` (also constants) and `--ui-code-comment`;
+ *   without them the code uses `primary`, `muted-foreground` and a mix of the two;
  * - the block has the `card` surface, so that the text colors keep their contrast on any background;
  * - there is no `ansi` language, no `highlightCode` for Server Components, and no scroll fade;
  * - the focus ring is drawn inside `CodeBlockContent`.

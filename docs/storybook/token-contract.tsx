@@ -21,7 +21,7 @@ export function TokenContract() {
       <h2>Tokens</h2>
       <p>
         Every <code>--ui-*</code> custom property a theme defines, read from <code>themes/*.css</code>. A dash means the theme does not
-        define it.
+        define it. A theme may leave out the tokens marked as optional.
       </p>
       <div className={scroll}>
         <table className={table} data-testid="token-table">
@@ -40,6 +40,7 @@ export function TokenContract() {
               <tr key={name}>
                 <td className={cell}>
                   <code>{name}</code>
+                  {contract.optional.includes(name.replace("--ui-", "")) ? " (optional)" : ""}
                 </td>
                 {themeNames.map((t) => (
                   <td key={t} className={cell}>

@@ -12,9 +12,10 @@ it("has at least one theme", () => {
 for (const file of themeFiles) {
   const theme = file.replace(/\.css$/, "");
   const vars = parseVars(readFileSync(`themes/${file}`, "utf8"));
+  const optional = (contract.optionalPairs as [string, string, number][]).filter(([fg]) => vars.has(`--ui-${fg}`));
   describe(theme, () => {
     for (const scheme of schemes) {
-      for (const [fg, bg, min] of contract.pairs as [string, string, number][]) {
+      for (const [fg, bg, min] of [...(contract.pairs as [string, string, number][]), ...optional]) {
         it(`${theme} ${scheme}: ${fg} / ${bg} >= ${min}:1`, () => {
           const r = pairRatio(vars, scheme, fg, bg);
           expect(r, `${theme} ${scheme}: ${fg} / ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`).toBeGreaterThanOrEqual(min);
