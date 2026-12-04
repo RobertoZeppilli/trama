@@ -170,6 +170,22 @@ function requiredPackages(source: string): string[] {
     .map((name) => `${name}@${ranges[name]}`);
 }
 
+// align and gap are deprecated exports of the package, so a copied file gets its own tables instead of importing them.
+function inlineStackTables(source: string, sources: URL): string {
+  return source.replace(/^import \{ ([^}]*) \} from "\.\/stack";/m, (_, names: string) => {
+    const stack = readFileSync(new URL("stack.tsx", sources), "utf8");
+    return names
+      .split(", ")
+      .map((name) => {
+        const table = new RegExp(`^export (const ${name} = \\{$[\\s\\S]*?^\\} as const;)`, "m").exec(stack);
+        // Anything else imported from stack would be silently dropped.
+        if (!table) throw new Error(`stack.tsx has no table "${name}".`);
+        return table[1];
+      })
+      .join("\n\n");
+  });
+}
+
 function swizzle(name: string, cwd: string, folder: string | undefined, force: boolean, dryRun: boolean): void {
   // Same relative path from src/cli.ts and from dist/cli.mjs: the package ships these sources for this command.
   const sources = new URL("../src/components/", import.meta.url);
@@ -183,7 +199,7 @@ function swizzle(name: string, cwd: string, folder: string | undefined, force: b
   if (!existsSync(cwd)) throw new CliError(`The folder ${cwd} does not exist.`);
   const path = resolve(cwd, folder ?? join(existsSync(join(cwd, "src")) ? "src" : "", "components", "trama"), `${component}.tsx`);
   if (!force && existsSync(path)) throw new CliError(`${path} already exists. Use --force to overwrite it.`);
-  const content = readFileSync(new URL(`${component}.tsx`, sources), "utf8").replace(/(\bfrom\s+)"\.\.?\/[^"]*"/g, `$1"${PACKAGE}"`);
+  const content = inlineStackTables(readFileSync(new URL(`${component}.tsx`, sources), "utf8"), sources).replace(/(\bfrom\s+)"\.\.?\/[^"]*"/g, `$1"${PACKAGE}"`);
 
   if (!dryRun) {
     mkdirSync(dirname(path), { recursive: true });
