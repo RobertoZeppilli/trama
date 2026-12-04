@@ -1,8 +1,8 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 // shortcut: typescript/unstable/sync has no stability guarantee, hence typescript is pinned to ~7.0; recheck the API on every minor bump.
-import { API, SymbolFlags } from "typescript/unstable/sync";
+import { API, SignatureKind, SymbolFlags } from "typescript/unstable/sync";
 
 interface Package {
   name: string;
@@ -18,8 +18,8 @@ function entryPoints({ name, exports }: Package): { specifier: string; source: s
   );
 }
 
-// Value exports of an entry point, one per component: `export { Button } from "./components/button"`.
-// `export type { ... }` does not match, so types are skipped.
+// Uppercase value exports of an entry point, the candidate components: `export { Button } from "./components/button"`.
+// `export type { ... }` does not match, so types are skipped. The generator keeps only those that are React components.
 export function componentExports(indexSource: string): { name: string; file: string }[] {
   return [...indexSource.matchAll(/export\s*\{([^}]*)\}\s*from\s*"([^"]+)"/g)].flatMap(([, names, path]) =>
     names!
@@ -128,20 +128,39 @@ function writeBlockPages(blocksDir: string, outDir: string): void {
 
 export function generateAgentDocs({ root, outDir }: { root: string; outDir: string }): void {
   const pkg: Package = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-  const components = entryPoints(pkg).flatMap(({ specifier, source }) => componentExports(readFileSync(join(root, source), "utf8")).map((c) => ({ ...c, specifier })));
+  const candidates = entryPoints(pkg).flatMap(({ specifier, source }) => componentExports(readFileSync(join(root, source), "utf8")).map((c) => ({ ...c, specifier, source })));
   const optionalPeers = Object.entries(pkg.peerDependenciesMeta ?? {}).flatMap(([peer, meta]) => (meta.optional ? [peer] : []));
   mkdirSync(join(outDir, "docs"), { recursive: true });
 
   const api = new API({ cwd: root });
   try {
-    const snapshot = api.updateSnapshot({ openFiles: components.map((c) => join(root, c.file)) });
+    // A non-component may come from a `.ts` file, so only the files that exist as `.tsx` are opened.
+    const files = candidates.flatMap((c) => [c.source, c.file]).filter((file) => existsSync(join(root, file)));
+    const snapshot = api.updateSnapshot({ openFiles: [...new Set(files)].map((file) => join(root, file)) });
+    const projectOf = (file: string) => {
+      const project = snapshot.getDefaultProjectForFile(join(root, file));
+      if (!project) throw new Error(`No TypeScript project contains ${file}`);
+      return project;
+    };
+    // The symbol an entry point exports as `name`, if it is a React component, that is a value that can be called.
+    // shortcut: class components have no call signature and get no page; check construct signatures if the library ever has one.
+    const componentSymbolOf = (source: string, name: string) => {
+      const { checker, program } = projectOf(source);
+      const entry = program.getSourceFile(join(root, source));
+      const module = entry && checker.getSymbolAtLocation(entry);
+      const exported = module && checker.getMemberInModuleExports(module, name);
+      if (!exported) throw new Error(`Cannot resolve the export ${name} of ${source}`);
+      const symbol = exported.flags & SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
+      const type = symbol.flags & SymbolFlags.Value ? checker.getTypeOfSymbol(symbol) : undefined;
+      return type && checker.getSignaturesOfType(type, SignatureKind.Call).length > 0 ? symbol : undefined;
+    };
     const index: string[] = [];
 
-    for (const { name, file, specifier } of components) {
+    for (const { name, file, specifier, source: entrySource } of candidates) {
+      const componentSymbol = componentSymbolOf(entrySource, name);
+      if (!componentSymbol) continue;
       const path = join(root, file);
-      const project = snapshot.getDefaultProjectForFile(path);
-      if (!project) throw new Error(`No TypeScript project contains ${file}`);
-      const { checker } = project;
+      const { checker } = projectOf(file);
       const source = readFileSync(path, "utf8");
       const positionOf = (needle: string) => {
         // `\b`: "function Calendar" must not match `function CalendarRoot`.
@@ -154,8 +173,6 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
       // A `type` when the props are a union, such as the selection modes of Calendar.
       const propsSymbol = checker.getSymbolAtPosition(path, positionOf(`${source.includes(`type ${name}Props =`) ? "type" : "interface"} ${name}Props`));
       if (!propsSymbol) throw new Error(`Cannot resolve ${name}Props in ${file}`);
-      // A component re-exported unchanged (DirectionProvider) is a `const`, so that it can carry its own TSDoc.
-      const componentSymbol = checker.getSymbolAtPosition(path, positionOf(`${source.includes(`export const ${name} =`) ? "const" : "function"} ${name}`));
 
       const declared = checker.getDeclaredTypeOfSymbol(propsSymbol);
       // A union only has the properties common to all its members, so each member is read on its own.
@@ -192,7 +209,7 @@ export function generateAgentDocs({ root, outDir }: { root: string; outDir: stri
         // A component without stories just has no examples section.
       }
 
-      const description = componentSymbol?.getDocumentationComment(checker).trim() ?? "";
+      const description = componentSymbol.getDocumentationComment(checker).trim();
       // A peer may be imported by one of its subpaths, such as `@shadcn/react/questionnaire`.
       const peers = optionalPeers.filter((peer) => source.includes(`from "${peer}"`) || source.includes(`from "${peer}/`)).map((peer) => `${peer}@${pkg.peerDependencies[peer]}`);
       writeFileSync(join(outDir, "docs", `${pageName(name)}.md`), renderPage({ name, specifier, peers, description, props, domProps: own.length < all.length, examples }));
