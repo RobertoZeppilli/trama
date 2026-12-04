@@ -71,6 +71,7 @@
     "build": "tsdown && node scripts/agent-docs.ts",
     "build:storybook": "storybook build && node scripts/llms-txt.ts",
     "prepack": "pnpm build",
+    "smoke:pack": "node scripts/smoke-pack.ts",
     "changeset": "changeset",
     "release": "node scripts/release.ts",
     "version-packages": "changeset version && node scripts/agents-block.ts",
