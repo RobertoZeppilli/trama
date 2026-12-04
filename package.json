@@ -1,6 +1,6 @@
 {
   "name": "@robzepdev/trama",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "packageManager": "pnpm@11.5.0",
   "engines": {
