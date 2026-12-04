@@ -19,6 +19,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test
+      - run: pnpm run smoke:pack # packs the tarball and tries it in a fresh consumer project
       - run: pnpm build:example # builds the package, then next build of examples/next
 
   changeset:
