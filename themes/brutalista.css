@@ -1,5 +1,13 @@
 /* Brutalista: yellow paper, black ink, solid borders, flat offset shadows, no motion. */
 /* :where() keeps the root default weaker than any data-theme, whatever the import order. */
+
+/* Optional component tokens inherit: unset them for any other theme, on the root or on a subtree, so it keeps the fallbacks. */
+:where([data-theme]:not([data-theme="brutalista"])) {
+  --ui-code-keyword: initial;
+  --ui-code-string: initial;
+  --ui-code-comment: initial;
+}
+
 :where(:root),
 [data-theme="brutalista"] {
   --ui-background: light-dark(oklch(0.97 0.05 100), oklch(0.15 0 0));
@@ -34,4 +42,12 @@
   --ui-duration: 0ms;
   --ui-ease: steps(1);
   --spacing: 0.25rem;
+}
+
+/* A root that names another theme is excluded: that theme does not set these, so it could not override them. */
+:where(:root:not([data-theme])),
+[data-theme="brutalista"] {
+  --ui-code-keyword: light-dark(oklch(0.5 0.2 350), oklch(0.8 0.14 350));
+  --ui-code-string: light-dark(oklch(0.48 0.18 260), oklch(0.82 0.1 220));
+  --ui-code-comment: light-dark(oklch(0.48 0.11 145), oklch(0.78 0.12 145));
 }

@@ -1,5 +1,14 @@
 {
-  "$comment": "Contrast pairs of the token contract, read by tests/contrast.test.ts. [foreground token, background token, minimum ratio], tokens without the --ui- prefix.",
+  "$comment": "Contrast pairs of the token contract, read by tests/contrast.test.ts. [foreground token, background token, minimum ratio], tokens without the --ui- prefix. `optional` lists the component tokens a theme may leave out; their pairs, in `optionalPairs`, are checked in the themes that define them.",
+  "optional": ["code-keyword", "code-string", "code-comment"],
+  "optionalPairs": [
+    ["code-keyword", "card", 4.5],
+    ["code-keyword", "muted", 4.5],
+    ["code-string", "card", 4.5],
+    ["code-string", "muted", 4.5],
+    ["code-comment", "card", 4.5],
+    ["code-comment", "muted", 4.5]
+  ],
   "pairs": [
     ["foreground", "background", 4.5],
     ["card-foreground", "card", 4.5],
