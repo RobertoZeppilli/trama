@@ -47,6 +47,18 @@ describe("trama swizzle", () => {
     expect(result.stdout).toContain("@base-ui/react@^");
   });
 
+  it.each(["grid", "split", "switcher"])("gives %s its own align and gap instead of importing them from the package", (name) => {
+    const dir = consumer();
+    expect(swizzle(dir, name).stderr).toBe("");
+    const copied = read(dir, `src/components/trama/${name}.tsx`);
+    const imported = [...copied.matchAll(/import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+"@robzepdev\/trama"/g)].flatMap((match) => match[1]!.split(",").map((specifier) => specifier.trim()));
+    // Neither align nor gap, and the other imports as before.
+    expect(imported).toEqual(["cn", "Container", "classes", "type Responsive"]);
+    for (const table of ["align", "gap"]) expect(copied).toMatch(new RegExp(`^const ${table} = \\{$[\\s\\S]*?^\\} as const;$`, "m"));
+    expect(copied).toContain('"2xl:items-baseline"');
+    expect(copied).toContain('"2xl:gap-8"');
+  });
+
   it("does not overwrite a present file without --force, and says which one", () => {
     const dir = consumer();
     expect(swizzle(dir, "stack").status).toBe(0);

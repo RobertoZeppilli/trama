@@ -11,6 +11,7 @@ const direction = {
   column: ["flex-col", "sm:flex-col", "md:flex-col", "lg:flex-col", "xl:flex-col", "2xl:flex-col"],
 } as const;
 
+/** @deprecated Internal helper of the layout components, do not use it. Removed in 2.0. */
 export const gap = {
   "0": ["gap-0", "sm:gap-0", "md:gap-0", "lg:gap-0", "xl:gap-0", "2xl:gap-0"],
   "1": ["gap-1", "sm:gap-1", "md:gap-1", "lg:gap-1", "xl:gap-1", "2xl:gap-1"],
@@ -22,6 +23,7 @@ export const gap = {
   "8": ["gap-8", "sm:gap-8", "md:gap-8", "lg:gap-8", "xl:gap-8", "2xl:gap-8"],
 } as const;
 
+/** @deprecated Internal helper of the layout components, do not use it. Removed in 2.0. */
 export const align = {
   start: ["items-start", "sm:items-start", "md:items-start", "lg:items-start", "xl:items-start", "2xl:items-start"],
   center: ["items-center", "sm:items-center", "md:items-center", "lg:items-center", "xl:items-center", "2xl:items-center"],
