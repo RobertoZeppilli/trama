@@ -1,5 +1,16 @@
 # trama
 
+## 1.1.0
+
+### Minor Changes
+
+- d21e151: New optional component tokens in the contract: `--ui-code-keyword`, `--ui-code-string` and `--ui-code-comment` color the syntax in `CodeBlock`. A theme without them looks as before. Brutalista now defines them.
+- fa05885: `align` and `gap` are deprecated and will be removed in 2.0. They are internal helpers of the layout components: do not use them. `trama swizzle` now defines them inside the copied file of `grid`, `split` and `switcher`, which no longer imports them from the package. Files you swizzled before this version still import them: swizzle them again with `--force`, or copy the two tables into the file, before you move to 2.0.
+
+### Patch Changes
+
+- ff6f338: The `NumberField` input now has its top and bottom border, as wide as `--ui-border-width`, through the new `border-y-ui` utility. The `toast()` section is also on the `ToastProvider` docs page, so it can be reached from `llms.txt`.
+
 ## 1.0.0
 
 ### Major Changes
