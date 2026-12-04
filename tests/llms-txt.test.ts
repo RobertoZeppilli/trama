@@ -47,6 +47,12 @@ describe("llms.txt", () => {
     }
   });
 
+  it("links a page that documents toast()", () => {
+    const pages = [...llms.matchAll(/\]\(([^)]+)\)/g)].map((match) => readFileSync(join(outDir, match[1]!), "utf8"));
+    // The heading, not just `toast(`: the story examples of a page call it without documenting it.
+    expect(pages.filter((page) => page.includes("\n## toast()\n") && page.includes("toast(options)"))).toHaveLength(1);
+  });
+
   it("describes a Block with its add command, components and dependencies", () => {
     const page = readFileSync(join(outDir, "docs/blocks/date-picker.md"), "utf8");
     const manifest: { description: string; components: string[]; dependencies: Record<string, string> } = JSON.parse(readFileSync(join(root, "blocks/date-picker/block.json"), "utf8"));
