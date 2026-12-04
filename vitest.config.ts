@@ -1,3 +1,5 @@
+import { globSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
@@ -18,6 +20,13 @@ const peers = [
   ...["css", "diff", "html", "javascript", "json", "jsx", "markdown", "python", "shellscript", "sql", "tsx", "typescript", "yaml"].map((lang) => `shiki/langs/${lang}.mjs`),
 ];
 
+// Read from the sources, so a newly imported Base UI part needs no edit here.
+const baseUi = globSync("src/**/*.{ts,tsx}", { cwd: import.meta.dirname }).flatMap((file) =>
+  Array.from(readFileSync(join(import.meta.dirname, file), "utf8").matchAll(/["'](@base-ui\/react\/[\w/-]+)["']/g), (match) => match[1]!),
+);
+
+const include = [...peers, ...new Set(baseUi)];
+
 export default defineConfig({
   test: {
     projects: [
@@ -26,7 +35,7 @@ export default defineConfig({
       {
         // Tailwind must run so the utilities exist when computed styles are read.
         plugins: [tailwindcss()],
-        optimizeDeps: { include: peers },
+        optimizeDeps: { include },
         test: {
           name: "browser",
           include: ["src/**/*.browser.test.tsx"],
@@ -37,7 +46,7 @@ export default defineConfig({
       },
       {
         plugins: [storybookTest({ configDir: ".storybook" })],
-        optimizeDeps: { include: peers },
+        optimizeDeps: { include },
         test: {
           name: "storybook",
           browser: { enabled: true, headless: true, provider: playwright(), instances: [{ browser: "chromium" }] },
