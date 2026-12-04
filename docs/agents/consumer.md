@@ -4,7 +4,7 @@ React components on Base UI with the shadcn/ui API, styled with Tailwind v4 thro
 
 ## Docs
 
-One page per component (props, `variant`/`size` values, examples): [docs/index.md](./docs/index.md). Read the page before you use a component. Breaking changes: [CHANGELOG.md](../CHANGELOG.md).
+One page per component (props, `variant`/`size` values, examples): [docs/index.md](./docs/index.md). Read the page before you use a component. Incompatible changes: [CHANGELOG.md](../CHANGELOG.md).
 
 ## Rules
 

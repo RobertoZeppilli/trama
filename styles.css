@@ -56,10 +56,14 @@
   --ease-ui: var(--ui-ease);
 }
 
-/* Tailwind has no theme key for border width: border-ui reads the token. */
+/* Tailwind has no theme key for border width: border-ui and border-y-ui read the token. */
 @utility border-ui {
   border-style: var(--tw-border-style, solid);
   border-width: var(--ui-border-width, 1px);
+}
+@utility border-y-ui {
+  border-block-style: var(--tw-border-style, solid);
+  border-block-width: var(--ui-border-width, 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
